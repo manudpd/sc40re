@@ -7,7 +7,7 @@ const $$ = sel => [...document.querySelectorAll(sel)];
 const HOLD_MS = 3000;  // mantener pulsado = deshacer
 const GAP_MS = 300;    // pulsaciones separadas por menos de esto = una sola (rebote / auto-repetición del mando)
 const DEFAULT_KEYS = { ArrowLeft: 0, ArrowUp: 0, PageUp: 0, ArrowRight: 1, ArrowDown: 1, PageDown: 1 };
-const STORE_KEY = 'tanteo';
+const STORE_KEY = 'sc40re';
 const PALETTE = [['#E3202A', 'Rojo'], ['#FF6B1A', 'Naranja'], ['#FFC21A', 'Amarillo'], ['#C6F135', 'Lima'], ['#22C55E', 'Verde'],
   ['#3EC5FF', 'Celeste'], ['#2563EB', 'Azul'], ['#A855F7', 'Morado'], ['#EC4899', 'Rosa'], ['#F4F4F4', 'Blanco']];
 // Más nombres, solo para nombrar un color elegido a mano.

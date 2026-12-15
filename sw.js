@@ -1,6 +1,6 @@
 // Caché para jugar sin conexión.
 // shortcut: cache-first; tras cambiar cualquier archivo hay que subir VERSION para que el iPhone lo descargue.
-const VERSION = 'sc40re-v5';
+const VERSION = 'sc40re-v6';
 const FILES = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/scoring.js', 'js/voice.js', 'manifest.webmanifest',
   'fonts/barlow-condensed-600.woff2', 'fonts/barlow-condensed-800.woff2',
