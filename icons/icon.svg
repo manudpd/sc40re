@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#060606"/>
+<linearGradient id="tpapp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: #E6363F"/><stop offset="1" style="stop-color: #D81E28"/></linearGradient>
+<linearGradient id="btapp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: #BA1A22"/><stop offset="1" style="stop-color: #9F161D"/></linearGradient>
+<linearGradient id="shapp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".22" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".04"/></linearGradient>
+<linearGradient id="glapp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="axapp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6E6E6"/><stop offset=".45" stop-color="#8C8C8C"/><stop offset="1" stop-color="#363636"/></linearGradient>
+<path d="M0 0H512A0 0 0 0 1 512 0V240A10 10 0 0 1 502 250H10A10 10 0 0 1 0 240V0A0 0 0 0 1 0 0Z" fill="url(#tpapp)"/><path d="M10 262H502A10 10 0 0 1 512 272V512A0 0 0 0 1 512 512H0A0 0 0 0 1 0 512V272A10 10 0 0 1 10 262Z" fill="url(#btapp)"/>
+<radialGradient id="bfapp" cx="34%" cy="27%" r="80%"><stop offset="0" stop-color="#FBFFC8"/><stop offset=".22" stop-color="#EEFC6A"/><stop offset=".64" stop-color="#D4EC22"/><stop offset="1" stop-color="#95A90E"/></radialGradient>
+<filter id="fzapp" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.73" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter>
+<filter id="bsapp" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="7.5" stdDeviation="7.5" flood-opacity=".45"/></filter>
+<clipPath id="bcapp"><circle cx="256" cy="256" r="150"/></clipPath>
+<circle cx="256" cy="256" r="150" fill="url(#bfapp)" filter="url(#bsapp)"/>
+<g clip-path="url(#bcapp)">
+  <rect x="106" y="106" width="300" height="300" filter="url(#fzapp)" opacity=".18"/>
+  <g transform="translate(256 256) rotate(-20)">
+    <path d="M-123 -123C-45 -66 -45 66.0 -123 123.0M123.0 -123C45.0 -66 45.0 66.0 123.0 123.0" fill="none" stroke="#56650A" stroke-opacity=".32" stroke-width="19.5" stroke-linecap="round" transform="translate(1.8 3.0)"/>
+    <path d="M-123 -123C-45 -66 -45 66.0 -123 123.0M123.0 -123C45.0 -66 45.0 66.0 123.0 123.0" fill="none" stroke="#FFFFFF" stroke-width="15.0" stroke-linecap="round"/>
+  </g>
+  <circle cx="256" cy="256" r="148.5" fill="none" stroke="#3F4A00" stroke-opacity=".35" stroke-width="3"/>
+</g>
+<path d="M10 262H502A10 10 0 0 1 512 272V512A0 0 0 0 1 512 512H0A0 0 0 0 1 0 512V272A10 10 0 0 1 10 262Z" fill="url(#shapp)"/>
+<path d="M0 0H512A0 0 0 0 1 512 0V240A10 10 0 0 1 502 250H10A10 10 0 0 1 0 240V0A0 0 0 0 1 0 0Z" fill="url(#glapp)"/>
+<rect x="0" y="250" width="512" height="12" fill="#060606"/>
+<path d="M10 263H502" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+<path d="M0 0H512A0 0 0 0 1 512 0V240A10 10 0 0 1 502 250H10A10 10 0 0 1 0 240V0A0 0 0 0 1 0 0Z" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2"/><path d="M10 262H502A10 10 0 0 1 512 272V512A0 0 0 0 1 512 512H0A0 0 0 0 1 0 512V272A10 10 0 0 1 10 262Z" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="2"/>
+<path d="M0 1.5H512" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="-17" y="226" width="34" height="60" rx="14.166666666666668" fill="url(#axapp)" stroke="#111" stroke-width="2"/><rect x="495" y="226" width="34" height="60" rx="14.166666666666668" fill="url(#axapp)" stroke="#111" stroke-width="2"/></svg>

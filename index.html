@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SC40RE">
+  <meta name="theme-color" content="#07090c">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <title>SC40RE</title>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-ball" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M6 5.2c5.6 5.3 5.6 16.3 0 21.6M26 5.2c-5.6 5.3-5.6 16.3 0 21.6" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+      <symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-bt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h11M18 5h3M3 12h3M10 12h11M3 19h11M18 19h3"/><circle cx="16" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="19" r="2"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- INICIO -->
+  <main id="setup" class="screen page">
+    <header class="brand">
+      <img class="logo" src="icons/icon.svg" alt="">
+      <div class="brand-txt"><h1>SC<span class="forty">40</span>RE</h1><p>Marcador de pádel y tenis</p></div>
+      <button class="icon-btn" data-go="history" aria-label="Historial"><svg><use href="#i-history"/></svg></button>
+      <button class="icon-btn" data-go="settings" aria-label="Ajustes"><svg><use href="#i-sliders"/></svg></button>
+    </header>
+
+    <section id="resume" class="card resume" hidden>
+      <div class="resume-txt"><small id="resumeLabel">Partido en curso</small><strong id="resumeScore"></strong></div>
+      <div class="row"><button class="btn" id="btnAbandon">Abandonar</button><button class="btn primary" id="btnResume">Continuar</button></div>
+    </section>
+
+    <div class="cards">
+      <section class="card">
+        <h2>Equipos</h2>
+        <label class="team-input t0"><span class="dot"></span><input id="name0" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+        <label class="team-input t1"><span class="dot"></span><input id="name1" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+        <div class="field"><span>Saca primero</span>
+          <div class="seg teams" data-key="firstServer"><button value="0" class="t0"></button><button value="1" class="t1"></button></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Formato</h2>
+        <div class="field"><span>En iguales (40-40)</span>
+          <div class="seg" data-key="deuce"><button value="golden">Punto de oro</button><button value="star">Star Point</button><button value="advantage">Ventaja</button></div>
+        </div>
+        <div class="field"><span>Sets</span>
+          <div class="seg" data-key="sets"><button value="1">1 set</button><button value="3">Mejor de 3</button><button value="5">Mejor de 5</button></div>
+        </div>
+        <div class="field" id="finalSetField"><span>Set decisivo</span>
+          <div class="seg" data-key="finalSet"><button value="normal">Set normal</button><button value="supertb">Súper tie-break</button></div>
+        </div>
+      </section>
+    </div>
+
+    <p id="wakeNote" class="note" hidden>Este navegador no mantiene la pantalla encendida. En el iPhone: Ajustes › Pantalla y brillo › Bloqueo automático › Nunca.</p>
+
+    <p id="offlineNote" class="note ok" hidden>✓ Lista para usar sin conexión</p>
+
+    <div class="cta"><button id="btnStart" class="btn primary big">Empezar partido</button></div>
+  </main>
+
+  <!-- MARCADOR -->
+  <main id="board" class="screen board" hidden>
+    <header class="bar">
+      <button class="icon-btn" id="btnHome" aria-label="Salir al inicio"><svg><use href="#i-home"/></svg></button>
+      <span class="clock" id="clock">0:00</span>
+      <span class="phase" id="phase"></span>
+      <span class="badge" id="badge" hidden></span>
+      <span class="flapmsg" id="flapmsg"></span>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="btnVoice" aria-label="Voz"><svg><use href="#i-vol"/></svg></button>
+      <button class="icon-btn" id="btnSwap" aria-label="Cambiar lados"><svg><use href="#i-swap"/></svg></button>
+      <button class="icon-btn" id="btnUndo" aria-label="Deshacer último punto"><svg><use href="#i-undo"/></svg></button>
+    </header>
+    <div class="court" id="court"></div>
+    <div class="banner" id="banner" hidden><strong></strong><span></span></div>
+    <div class="final" id="final" hidden>
+      <div class="final-card">
+        <small id="finalMeta"></small>
+        <h2 id="finalWinner"></h2>
+        <table class="final-table" id="finalTable"></table>
+        <div class="row"><button class="btn" id="btnFinalHome">Inicio</button><button class="btn primary" id="btnRematch">Revancha</button></div>
+        <p class="hint">Mantén un mando 3 s para deshacer el último punto.</p>
+      </div>
+    </div>
+  </main>
+
+  <template id="sideTpl">
+    <section class="side">
+      <i class="glow"></i>
+      <div class="side-head">
+        <svg class="serve" aria-label="Saca"><use href="#i-ball"/></svg>
+        <span class="name"></span>
+        <span class="flag"></span>
+        <ol class="sets"></ol>
+        <span class="tally"><b></b><small>Sets</small></span>
+      </div>
+      <div class="pts"><span></span></div>
+      <div class="games"><b></b><small>Juegos</small></div>
+      <div class="hold"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="44"/><circle class="ring" cx="50" cy="50" r="44"/></svg><span>Deshacer</span></div>
+    </section>
+  </template>
+
+  <!-- AJUSTES -->
+  <main id="settings" class="screen page" hidden>
+    <header class="page-head"><button class="icon-btn" data-go="setup" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Ajustes</h1></header>
+    <div class="cards">
+      <section class="card">
+        <h2>Marcador</h2>
+        <div class="seg styles" data-key="style">
+          <button value="flip"><span class="pv pv-flip" aria-hidden="true"><b class="pv0">40</b><b>30</b></span>Paletas</button>
+          <button value="classic"><span class="pv pv-classic" aria-hidden="true"><b class="pv0">40</b><b class="pv1">30</b></span>Clásico</button>
+        </div>
+        <div class="field" id="themeField"><span>Panel</span>
+          <div class="seg" data-key="theme"><button value="auto">Auto</button><button value="dark">Oscuro</button><button value="light">Claro</button></div>
+          <small class="hint">Auto sigue el modo claro u oscuro del iPhone.</small>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Colores</h2>
+        <div class="field"><span id="c0Label">Tu equipo</span><div class="swatches" data-team="0"></div></div>
+        <div class="field" id="c1Field"><span>Rival</span><div class="swatches" data-team="1"></div></div>
+      </section>
+
+      <section class="card">
+        <h2>Mandos y voz</h2>
+        <button class="row-btn" data-go="remotes">
+          <svg class="ico"><use href="#i-bt"/></svg>
+          <span class="row-txt"><strong>Mandos Bluetooth</strong><small id="remotesSummary"></small></span>
+          <svg class="chev"><use href="#i-chev"/></svg>
+        </button>
+        <label class="row-btn">
+          <svg class="ico"><use href="#i-vol"/></svg>
+          <span class="row-txt"><strong>Cantar el marcador</strong><small>Voz en español tras cada punto</small></span>
+          <input type="checkbox" id="voiceToggle" class="switch">
+        </label>
+      </section>
+    </div>
+  </main>
+
+  <!-- MANDOS -->
+  <main id="remotes" class="screen page" hidden>
+    <header class="page-head"><button class="icon-btn" data-go="settings" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Mandos</h1></header>
+    <p class="lead">Empareja los dos mandos en Ajustes › Bluetooth del iPhone. Después toca <b>Asignar</b> y pulsa el mando de cada equipo. Cada mando tiene que enviar una tecla distinta.</p>
+    <div class="cards">
+      <div class="card assign t0"><span class="dot"></span><div class="row-txt"><strong class="nm"></strong><small class="key"></small></div><button class="btn" data-learn="0">Asignar</button></div>
+      <div class="card assign t1"><span class="dot"></span><div class="row-txt"><strong class="nm"></strong><small class="key"></small></div><button class="btn" data-learn="1">Asignar</button></div>
+    </div>
+    <p id="learnWarn" class="note warn" hidden></p>
+    <section class="card test">
+      <h2>Prueba</h2>
+      <div id="testOut" class="test-out">Pulsa un mando</div>
+      <p class="hint">Una pulsación = punto. Mantener 3 segundos = deshacer.</p>
+      <ol id="testLog" class="log"></ol>
+    </section>
+    <button class="btn ghost" id="btnResetKeys">Volver a las teclas por defecto (flechas)</button>
+  </main>
+
+  <!-- HISTORIAL -->
+  <main id="history" class="screen page" hidden>
+    <header class="page-head"><button class="icon-btn" data-go="setup" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Historial</h1></header>
+    <ol id="historyList" class="history"></ol>
+    <p id="historyEmpty" class="note">Aún no hay partidos terminados.</p>
+    <button class="btn ghost danger" id="btnClearHistory">Borrar historial</button>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

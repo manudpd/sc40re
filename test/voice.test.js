@@ -1,0 +1,38 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { newMatch, point } from '../js/scoring.js';
+import { afterPoint, afterUndo } from '../js/voice.js';
+
+const N = ['Verde', 'Azul'];
+const g = (t, n = 1) => String(t).repeat(4 * n);
+function play(seq, settings = {}) {
+  let s = newMatch(settings, 0), ev = {};
+  for (const c of seq) ({ state: s, ev } = point(s, +c));
+  return afterPoint(s, ev, N);
+}
+
+test('voz: marcador del juego, el que saca primero', () => {
+  assert.equal(play('0'), 'quince cero.');
+  assert.equal(play(g(0) + '1'), 'quince cero.'); // saca Azul
+  assert.equal(play('0101'), 'treinta iguales.');
+});
+
+test('voz: iguales, ventaja, punto de oro y Star Point', () => {
+  assert.equal(play('000111', { deuce: 'golden' }), 'Iguales. Punto de oro.');
+  assert.equal(play('0001110', { deuce: 'advantage' }), 'Ventaja Verde.');
+  assert.equal(play('000111' + '0101', { deuce: 'star' }), 'Iguales. Star Point.');
+});
+
+test('voz: juegos, sets, tie-break y partido', () => {
+  assert.equal(play(g(0)), 'Juego Verde. Verde gana 1 a 0. Cambio de lado.');
+  assert.equal(play((g(0) + g(1)).repeat(6)), 'Juego Azul. Empate a 6. Tie-break.');
+  assert.equal(play(g(0, 5) + '000'), 'cero cuarenta. Bola de set para Verde.');
+  assert.equal(play(g(0, 6)), 'Set para Verde, 6 0. Verde gana 1 set a 0.');
+  assert.equal(play(g(0, 12)), 'Juego, set y partido, Verde. 6 0, 6 0.');
+});
+
+test('voz: deshacer dice dónde queda el marcador', () => {
+  assert.equal(afterUndo(newMatch(), N), 'Punto anulado. Cero iguales.');
+  const s = point(point(newMatch(), 0).state, 0).state;
+  assert.equal(afterUndo(s, N), 'Punto anulado. treinta cero.');
+});

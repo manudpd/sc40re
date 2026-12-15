@@ -1,0 +1,86 @@
+// Frases que canta el marcador (español) y la síntesis de voz.
+import { setsWon, status } from './scoring.js';
+
+const W = ['cero', 'quince', 'treinta', 'cuarenta'];
+
+// "Verde gana 4 a 2" / "Empate a 3"
+function lead([a, b], names, unit = '') {
+  if (a === b) return `Empate a ${a}${unit}`;
+  const t = a > b ? 0 : 1;
+  return `${names[t]} gana ${Math.max(a, b)}${unit} a ${Math.min(a, b)}`;
+}
+
+// Marcador del juego en curso, el que saca primero.
+export function pointCall(s, names) {
+  const [a, b] = s.points;
+  if (s.tb) return a === b ? (a ? `Empate a ${a}` : 'Cero iguales') : `${Math.max(a, b)} a ${Math.min(a, b)}, ${names[a > b ? 0 : 1]}`;
+  if (a === 3 && b === 3) return 'Iguales';
+  if (a === 4 || b === 4) return `Ventaja ${names[a === 4 ? 0 : 1]}`;
+  if (a === b) return `${W[a]} iguales`;
+  return `${W[s.points[s.server]]} ${W[s.points[1 - s.server]]}`;
+}
+
+function setText(x, w) {
+  const v = x.tb && x.g[0] + x.g[1] === 1 ? x.tb : x.g; // súper tie-break: se canta por puntos
+  return `${v[w]} ${v[1 - w]}`;
+}
+
+function tail(s, names) {
+  const st = status(s), out = [];
+  if (st.matchPoint !== null) out.push(`Bola de partido para ${names[st.matchPoint]}.`);
+  else if (st.setPoint !== null) out.push(`Bola de set para ${names[st.setPoint]}.`);
+  if (st.golden) out.push(s.settings.deuce === 'star' ? 'Star Point.' : 'Punto de oro.');
+  return out;
+}
+
+// Frase tras un punto. ev = eventos de point().
+export function afterPoint(s, ev, names) {
+  if (ev.match !== undefined) {
+    return `Juego, set y partido, ${names[ev.match]}. ${s.sets.map(x => setText(x, ev.match)).join(', ')}.`;
+  }
+  const out = [];
+  if (ev.set !== undefined) {
+    out.push(`Set para ${names[ev.set]}, ${setText(s.sets.at(-1), ev.set)}.`, `${lead(setsWon(s), names, ' sets').replace(/\b1 sets/, '1 set')}.`);
+  } else if (ev.game !== undefined) {
+    out.push(`Juego ${names[ev.game]}.`, `${lead(s.games, names)}.`);
+  } else {
+    out.push(`${pointCall(s, names)}.`);
+  }
+  if (ev.sideChange) out.push('Cambio de lado.');
+  if (ev.game !== undefined && s.tb) out.push(s.tb === 'stb' ? 'Súper tie-break.' : 'Tie-break.');
+  return [...out, ...tail(s, names)].join(' ');
+}
+
+// Frase tras deshacer: dónde queda el marcador.
+export function afterUndo(s, names) {
+  const fresh = !s.tb && s.points[0] === 0 && s.points[1] === 0;
+  const where = fresh ? (s.games[0] + s.games[1] ? `${lead(s.games, names)}.` : 'Cero iguales.') : `${pointCall(s, names)}.`;
+  return ['Punto anulado.', where, ...tail(s, names)].join(' ');
+}
+
+let voice = null;
+const pickVoice = () => {
+  const vs = speechSynthesis.getVoices().filter(v => v.lang?.startsWith('es'));
+  voice = vs.find(v => v.lang === 'es-ES' && /premium|enhanced|mejorad/i.test(v.name))
+    ?? vs.find(v => /M[oó]nica|Marisol|Jorge/.test(v.name)) // evita voces de broma (Eddy, Grandpa…)
+    ?? vs.find(v => v.lang === 'es-ES') ?? vs[0] ?? null;
+};
+
+export function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  if (!voice) pickVoice();
+  // La última frase manda. cancel() solo si hace falta: en iOS puede cortar el speak() siguiente.
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = voice?.lang ?? 'es-ES';
+  if (voice) u.voice = voice;
+  u.rate = 1.02;
+  speechSynthesis.speak(u);
+}
+
+// iOS 17+: que la voz suene aunque el iPhone esté en silencio.
+if (typeof navigator !== 'undefined' && navigator.audioSession) navigator.audioSession.type = 'playback';
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  speechSynthesis.addEventListener?.('voiceschanged', pickVoice);
+}

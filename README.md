@@ -1,0 +1,85 @@
+# SC40RE · Marcador de pádel y tenis
+
+Web app (PWA) para iPhone. Muestra el marcador en grande, en horizontal, y canta los puntos en español. Dos mandos Bluetooth suman los puntos:
+
+- **Pulsar** el mando = punto para su equipo.
+- **Mantener 3 segundos** = deshacer el último punto.
+
+Gratis. Se instala desde Safari y después funciona sin conexión. No necesita App Store ni cuenta. Los partidos y los ajustes se quedan en tu iPhone: no se envían a ningún sitio.
+
+**Abrir:** https://manudpd.github.io/sc40re/
+
+## Funciones
+
+- Punto de oro, Star Point (FIP 2026: decide el 3.er iguales) o ventaja.
+- 1, 3 o 5 sets. Tie-break a 7 en el 6-6. Set decisivo normal o súper tie-break a 10.
+- Saque, cambios de lado, bola de set y bola de partido automáticos.
+- Voz en español tras cada punto (por el altavoz del iPhone o por un altavoz Bluetooth).
+- Pantalla siempre encendida durante el partido.
+- El partido se guarda tras cada punto: si cierras la app, sigue donde estaba.
+- Historial de partidos terminados.
+- Si dejas vacío el nombre de un equipo, se llama como su color (por ejemplo, «Rojo»). En Paletas, el rival se llama «Negro».
+- Dos estilos de marcador, en **Ajustes** (botón de la pantalla de inicio):
+  - **Paletas** (por defecto): tarjetas que pasan sobre un panel perforado. Tu equipo en rojo (puedes elegir otro color); el rival, en tarjetas negras. Panel oscuro, claro o automático (sigue el modo del iPhone).
+  - **Clásico**: un bloque de color por equipo. Puedes elegir el color de los dos equipos.
+
+## Instalar en el iPhone (una vez)
+
+1. Abre en **Safari** https://manudpd.github.io/sc40re/
+2. Toca **Compartir › Añadir a pantalla de inicio**.
+3. Abre SC40RE desde el icono. Espera a ver **«✓ Lista para usar sin conexión»**.
+
+Las actualizaciones llegan solas: la app las descarga cuando la abres con internet.
+
+### Publicar una versión nueva
+
+1. Sube `VERSION` en [sw.js](sw.js).
+2. `git commit` y `git push` a `main`. GitHub Pages publica en 1–2 minutos.
+
+### Sin internet: instalar desde el PC
+
+`npm run phone` sirve la app por la Wi-Fi de casa (HTTPS con un certificado propio) y la página explica los pasos. Esta copia es otra app: no comparte historial ni mandos con la de GitHub Pages.
+
+## Mandos Bluetooth
+
+### Qué comprar
+
+El mando tiene que funcionar como **teclado Bluetooth (HID)** y enviar teclas normales (flechas, Av Pág / Re Pág, Intro, espacio o letras).
+
+- **Bueno:** pasapáginas Bluetooth (page turner) o mini teclado de 1 tecla configurable.
+- **No sirve:** el mando de selfie que solo envía "subir volumen". Safari no recibe esa tecla.
+- **Los dos mandos tienen que enviar teclas distintas.** Si compras dos mandos iguales de dos botones, cada jugador usa un botón distinto (p. ej. Rojo el botón izquierdo y Rival el derecho).
+
+### Configurar
+
+1. Empareja los dos mandos en **Ajustes › Bluetooth** del iPhone.
+2. Abre la app **desde el icono de la pantalla de inicio** (Safari y la app instalada guardan los datos por separado). Toca **Ajustes › Mandos Bluetooth**.
+3. Toca **Asignar** en el primer equipo y pulsa su mando. Repite con el segundo.
+4. En **Prueba**, pulsa cada mando y mantén cada uno 3 s. Comprueba que sale "punto" y "deshacer".
+
+Sin asignar nada, valen las flechas: ← ↑ Re Pág = primer equipo, → ↓ Av Pág = segundo equipo.
+
+> Si un mando no detecta "mantener", usa el botón ↶ de la pantalla para deshacer.
+> Con un teclado Bluetooth conectado, iOS oculta el teclado de la pantalla en todas las apps. Apaga los mandos al terminar.
+
+## Antes de cada partido
+
+1. Quita el **bloqueo de rotación** del iPhone, para que gire a horizontal.
+2. Quita el **modo silencio** y sube el volumen si quieres oír la voz.
+3. Si la app avisa de que no mantiene la pantalla encendida: **Ajustes › Pantalla y brillo › Bloqueo automático › Nunca** (necesario en iOS anterior a 18.4).
+
+## Desarrollo
+
+```
+npm test            # reglas de puntuación y frases de voz
+npm run phone       # servidor HTTPS para instalar en el iPhone (puertos 8080 y 8443)
+```
+
+Al cambiar cualquier archivo, sube `VERSION` en [sw.js](sw.js). Si no, el iPhone sigue usando la copia guardada.
+
+| Archivo | Contenido |
+|---|---|
+| [js/scoring.js](js/scoring.js) | Reglas de puntuación (funciones puras) |
+| [js/voice.js](js/voice.js) | Frases en español y síntesis de voz |
+| [js/app.js](js/app.js) | Pantallas, mandos, guardado, pantalla encendida |
+| [css/app.css](css/app.css) | Diseño |

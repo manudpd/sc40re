@@ -1,0 +1,9 @@
+{
+  "name": "sc40re",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "phone": "node tools/phone.mjs"
+  }
+}
