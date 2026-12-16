@@ -421,6 +421,15 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   background: radial-gradient(circle, #b0b0aa 0 1px, transparent 1.6px) 0 0 / 5px 5px, linear-gradient(180deg, #ddddd9, #c8c8c3);
   box-shadow: inset 0 0 0 2px #8a8a8a, inset 0 0 0 4px #f4f4f4, inset 0 0 0 5px #a5a5a0, inset 0 0 0 7px #8f8f8a;
 }
+/* Día: los velos (deshacer, final) son del color del panel, no negros. */
+[data-style=flip][data-theme=light] .hold { background: rgb(211 211 206 / .9); }
+[data-style=flip][data-theme=light] .final { background: rgb(211 211 206 / .72); border-radius: inherit; /* esquinas del panel: el velo claro no se ve fuera */ }
+/* Surco negro y más ancho, como las tarjetas: el avance se ve con cualquier color de equipo (el rival es gris claro). */
+[data-style=flip][data-theme=light] .hold .track { stroke: #161616; stroke-width: 10; }
+/* Banner y final siguen siendo tarjetas negras: texto claro y sombra corta (la de noche mancha el panel). */
+[data-style=flip][data-theme=light] .banner { box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+[data-style=flip][data-theme=light] .final-card { color: #f4f4f4; }
+[data-style=flip][data-theme=light] .serve { filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.55)); } /* el halo amarillo se perdía en el panel claro */
 
 [data-style=flip] .bar { height: calc(26 * var(--u)); gap: calc(8 * var(--u)); margin-inline: calc(var(--r) * .5); /* que los botones no toquen las esquinas redondas */ }
 [data-style=flip] .bar .icon-btn { width: calc(28 * var(--u)); height: calc(28 * var(--u)); font-size: calc(15 * var(--u)); background: var(--btnbg); color: var(--ink); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 3px var(--ring), inset 0 1px 0 rgba(255,255,255,.15); }
@@ -433,21 +442,23 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 [data-style=flip] :is(.clock, .flapmsg) b,
 [data-style=flip] :is(.games, .tally) > b {
   position: relative; flex: none; display: grid; place-items: center; overflow: hidden;
-  width: calc(22 * var(--u)); height: calc(32 * var(--u)); padding-bottom: .2em; border-radius: calc(4 * var(--u));
+  width: calc(22 * var(--u)); height: calc(32 * var(--u)); padding-bottom: .08em; /* centra la tinta, como en .pts b */ border-radius: calc(4 * var(--u));
   background: var(--card); box-shadow: var(--cardsh), 0 2px 4px rgba(0,0,0,.45);
-  font: 800 calc(26 * var(--u))/1 var(--disp); color: #f4f4f4; text-transform: uppercase;
+  /* Línea más baja que la tarjeta: si la desborda, la rejilla la pega arriba y la cifra baja y se corta. */
+  font: 800 calc(26 * var(--u))/.7 var(--disp); color: #f4f4f4; text-transform: uppercase;
 }
 [data-style=flip] :is(.clock, .flapmsg) b::before,
 [data-style=flip] :is(.games, .tally) > b::before,
 [data-style=flip] .pts b::before {
   content: ''; position: absolute; left: 0; right: 0; top: calc(50% - var(--split, 1px) / 2); height: var(--split, 1px); background: rgba(0,0,0,.75);
 }
-[data-style=flip] .clock b { width: calc(15 * var(--u)); height: calc(22 * var(--u)); font-size: calc(18 * var(--u)); border-radius: calc(3 * var(--u)); }
-[data-style=flip] .clock i { font: 800 calc(16 * var(--u))/1 var(--disp); }
+[data-style=flip] .clock b { width: calc(21 * var(--u)); height: calc(30 * var(--u)); font-size: calc(30 * var(--u)); }
+[data-style=flip] .clock i { font: 800 calc(26 * var(--u))/1 var(--disp); padding-bottom: .28em; /* los dos puntos van bajos en la fuente: a media altura de las cifras */ }
 [data-style=flip] .flapmsg b { width: calc(14 * var(--u)); height: calc(21 * var(--u)); font-size: calc(16 * var(--u)); border-radius: calc(3 * var(--u)); }
 [data-style=flip] .flapmsg i { width: calc(4 * var(--u)); }
-[data-style=flip] :is(.games, .tally) > b { width: calc(30 * var(--u)); height: calc(38 * var(--u)); font-size: calc(32 * var(--u)); }
-[data-style=flip] .games > b { width: calc(40 * var(--u)); height: calc(48 * var(--u)); font-size: calc(44 * var(--u)); } /* juegos: lo que más se mira tras los puntos */
+/* Cifras de 0,72em: tinta al 80–85 % del alto de la tarjeta, como en las paletas grandes. */
+[data-style=flip] :is(.games, .tally) > b { width: calc(30 * var(--u)); height: calc(38 * var(--u)); font-size: calc(42 * var(--u)); }
+[data-style=flip] .games > b { width: calc(42 * var(--u)); height: calc(48 * var(--u)); font-size: calc(57 * var(--u)); } /* juegos: lo que más se mira tras los puntos */
 [data-style=flip] :is(.games, .tally) small { font: 600 calc(15 * var(--u))/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--muted2); }
 
 /* Dos grandes bloques. Cabecera: nombre fuera, sets, y juegos junto al centro (lado derecho en espejo). */
@@ -510,8 +521,8 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   [data-style=flip] .court > .side .serve { grid-area: 2 / 1; align-self: center; font-size: calc(18 * var(--u)); }
   [data-style=flip] .court > .side .name { grid-area: 2 / 2 / 3 / 4; align-self: center; font-size: calc(20 * var(--u)); }
   [data-style=flip] .court > .side .pts { grid-area: 3 / 1 / 4 / 4; }
-  [data-style=flip] .tally > b { width: calc(26 * var(--u)); height: calc(32 * var(--u)); font-size: calc(28 * var(--u)); }
-  [data-style=flip] .games > b { width: calc(34 * var(--u)); height: var(--bh); font-size: calc(38 * var(--u)); }
+  [data-style=flip] .tally > b { width: calc(26 * var(--u)); height: calc(32 * var(--u)); font-size: calc(36 * var(--u)); }
+  [data-style=flip] .games > b { width: calc(36 * var(--u)); height: var(--bh); font-size: calc(50 * var(--u)); }
   [data-style=flip] :is(.games, .tally) small { font-size: calc(14 * var(--u)); }
   /* Espejo: «SETS 0 JUEGOS 2 - 1 JUEGOS 0 SETS», y el nombre a la derecha. */
   [data-style=flip] .court > .side:last-child .games { grid-area: 1 / 1; }
