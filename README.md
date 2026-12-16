@@ -32,7 +32,7 @@ Gratis. Se instala desde Safari y después funciona sin conexión. No necesita A
 
 1. Abre en **Safari** https://manudpd.github.io/sc40re/
 2. Toca **Compartir › Añadir a pantalla de inicio**.
-3. Abre SC40RE desde el icono. Espera a ver **«✓ Lista para usar sin conexión»**.
+3. Abre SC40RE desde el icono una vez con internet. Desde ese momento funciona sin conexión.
 
 Las actualizaciones llegan solas: la app las descarga cuando la abres con internet.
 

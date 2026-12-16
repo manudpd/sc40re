@@ -601,11 +601,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') { boardPress.reset(); testPress.reset(); }
 });
 
-if ('serviceWorker' in navigator && isSecureContext) {
-  navigator.serviceWorker.register('sw.js');
-  // Activo = todos los archivos ya están guardados en el iPhone.
-  navigator.serviceWorker.ready.then(() => { $('#offlineNote').hidden = false; });
-}
+if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js');
 
 // Siempre se abre en la portada: el toque en «Continuar» desbloquea voz y pantalla encendida en iOS.
 go('home');

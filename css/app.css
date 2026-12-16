@@ -67,7 +67,8 @@ svg { width: 1em; height: 1em; flex: none; }
     radial-gradient(ellipse 60% 50% at 50% 30%, rgba(227,32,42,.16), transparent 70%),
     radial-gradient(circle, rgba(255,255,255,.05) 0 1px, transparent 1.5px) 0 0 / 6px 6px,
     var(--bg);
-  --bh: clamp(58px, 10vh, 92px); /* alto de los botones */
+  --bh: clamp(58px, 10vh, 92px); /* alto del botón principal */
+  --th: max(44px, calc(var(--bh) * .6)); /* alto de Ajustes e Historial */
 }
 .home-court { position: absolute; z-index: -1; inset: max(var(--st), 10px) max(var(--sr), 10px) max(var(--sb), 10px) max(var(--sl), 10px); pointer-events: none; }
 .home-court svg { width: 100%; height: 100%; overflow: visible; }
@@ -108,43 +109,30 @@ svg { width: 1em; height: 1em; flex: none; }
   filter: drop-shadow(0 calc(var(--fw) * .06) calc(var(--fw) * .08) rgba(0,0,0,.6)) drop-shadow(0 0 calc(var(--fw) * .22) rgba(217,238,43,.4));
   animation: bob 2.2s ease-in-out infinite;
 }
-/* Hueco alto y estrecho (móvil en vertical): SC / 40 / RE en tres filas, tarjetas mucho más grandes. */
-@container (max-aspect-ratio: 9/10) {
-  .hero { --fw: min(100cqw / 3.4, 100cqh / 6.2, 160px); }
-  .flapword { grid-auto-flow: row; grid-template-columns: repeat(2, auto); }
-}
-.hero-tag { display: flex; align-items: center; gap: .9em; font: 600 min(max(13px, var(--fw) * .24), 100cqw / 27)/1 var(--disp); letter-spacing: .3em; text-transform: uppercase; color: #b9c0cb; white-space: nowrap;
-  padding: .45em 0; background: linear-gradient(90deg, transparent, rgba(7,9,12,.9) 20%, rgba(7,9,12,.9) 80%, transparent); } /* tapa la red de la pista */
-.hero-tag::before, .hero-tag::after { content: ''; width: 2.4em; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35)); }
-.hero-tag::after { margin-left: -.3em; transform: scaleX(-1); } /* compensa el espacio tras la última letra */
-
 .home-actions { display: flex; flex-direction: column; gap: 12px; width: min(100%, 560px); justify-self: center; }
-.home-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: var(--bh) calc(var(--bh) * .78); gap: 14px; }
-.home-btns .flapbtn { grid-column: 1 / -1; }
+.home-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: var(--bh) var(--th); gap: 12px; }
+.home-btns .cta { grid-column: 1 / -1; }
 .home .note { padding: 0 8px; font-size: 13px; }
-.home .note.ok { color: #d9ee2b; } /* --c0 es el color del equipo: en rojo parecería un error */
 
-/* Botones con forma de tarjeta: dos mitades y la línea de corte detrás del texto. */
-.flapbtn, .tile {
-  position: relative; isolation: isolate; overflow: hidden;
+/* Botón principal: rojo del logo y sin línea de corte (un botón, no una paleta). */
+.cta {
   display: flex; align-items: center; justify-content: center; gap: .4em; min-width: 0;
-  padding: 0 14px .05em; border-radius: 16px;
+  padding: 0 18px .05em; border-radius: calc(var(--bh, 72px) * .3);
   font: 800 calc(var(--bh, 72px) * .42)/1 var(--disp); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap;
-  color: #f4f4f4; text-shadow: 0 2px 3px rgba(0,0,0,.35);
-  background: linear-gradient(180deg, #3a3a3a 0%, #2b2b2b 50%, #1b1b1b 50%, #242424 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(0,0,0,.85), 0 0 0 4px #0a0a0a, 0 0 0 5px rgba(255,255,255,.13);
+  color: #fff; text-shadow: 0 2px 3px rgba(0,0,0,.3);
+  background: linear-gradient(180deg, #f0434c, #d41c26);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 14px 34px -12px rgba(227,32,42,.7);
   transition: transform .12s, filter .2s;
 }
-.flapbtn::before, .tile::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: rgba(0,0,0,.6); }
-.flapbtn:active, .tile:active { transform: scale(.97); filter: brightness(1.15); }
-.flapbtn {
-  color: #fff;
-  background: linear-gradient(180deg, #ef4750 0%, #E3202A 50%, #b5161f 50%, #c91c25 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(0,0,0,.45), 0 0 0 4px #0a0a0a, 0 0 0 5px rgba(255,255,255,.16), 0 18px 40px -12px rgba(227,32,42,.6);
+.cta svg { font-size: 1.05em; color: #d9ee2b; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
+.tile {
+  display: flex; align-items: center; justify-content: center; gap: .45em; min-width: 0; height: var(--th);
+  padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel2);
+  font: 600 min(calc(var(--th) * .4), 20px)/1 var(--disp); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  transition: transform .12s, filter .2s;
 }
-.flapbtn svg { font-size: 1.05em; color: #d9ee2b; filter: drop-shadow(0 2px 3px rgba(0,0,0,.4)); }
-.tile { padding: 0 10px .05em; font-size: min(calc(var(--bh) * .26), 5.4vw, 24px); letter-spacing: .07em; }
 .tile svg { font-size: 1.15em; color: var(--muted); }
+:is(.cta, .tile):active { transform: scale(.97); filter: brightness(1.15); }
 
 .resume {
   display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 12px 12px 12px 18px; border-radius: 18px;
@@ -159,8 +147,8 @@ svg { width: 1em; height: 1em; flex: none; }
 
 @media (orientation: landscape) {
   .home-actions { width: min(100%, 820px); }
-  .home-btns { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: var(--bh); }
-  .home-btns .flapbtn { grid-area: 1 / 2; }
+  .home-btns { grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr); grid-template-rows: var(--bh); align-items: center; }
+  .home-btns .cta { grid-area: 1 / 2; align-self: stretch; }
 }
 @media (orientation: portrait) {
   .home-court .land { display: none; }
@@ -224,7 +212,7 @@ svg { width: 1em; height: 1em; flex: none; }
 }
 /* Móvil (horizontal o vertical): todo más compacto para que quepa sin scroll con las zonas seguras. */
 @media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (max-height: 900px) {
-  .setup { gap: 10px; padding-top: max(var(--st), 10px); padding-bottom: max(var(--sb), 10px); }
+  .setup { gap: 10px; padding-bottom: max(var(--sb), 10px); } /* arriba no: en vertical, pegado a la barra de estado se ve borroso */
   .setup .page-head h1 { font-size: 28px; }
   .setup .page-head .icon-btn { width: 40px; height: 40px; }
   .setup .card { padding: 12px 14px; gap: 10px; border-radius: 18px; }
@@ -415,12 +403,13 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   /* Pantalla completa: el marco cromado sigue las esquinas de la pantalla.
      Arriba, la zona segura (isla en vertical). Abajo, un tercio: la barrita de inicio puede pasar sobre el marco. */
   --px: calc(7px + 7 * var(--u)); /* marco + aire */
+  --pc: calc(var(--r) * .4); /* lados: que la esquina de la paleta no toque la curva del marco */
   border-radius: var(--r); gap: calc(5 * var(--u));
-  padding: max(var(--st), calc(10px + 4 * var(--u))) max(var(--sr), var(--px)) calc(var(--sb) / 3 + var(--px)) max(var(--sl), var(--px));
+  padding: max(var(--st), calc(14px + 4 * var(--u))) max(var(--sr), var(--px), var(--pc)) calc(var(--sb) / 3 + var(--px)) max(var(--sl), var(--px), var(--pc));
 }
 /* En horizontal se sabe de qué lado está la isla (app.js): solo ese lado se aparta; el otro llega hasta el marco. */
-[data-style=flip][data-notch=left] .board { padding-left: max(var(--px), var(--sl) - 6px); padding-right: var(--px); }
-[data-style=flip][data-notch=right] .board { padding-right: max(var(--px), var(--sr) - 6px); padding-left: var(--px); }
+[data-style=flip][data-notch=left] .board { padding-left: max(var(--px), var(--sl) - 6px); padding-right: max(var(--px), var(--pc)); }
+[data-style=flip][data-notch=right] .board { padding-right: max(var(--px), var(--sr) - 6px); padding-left: max(var(--px), var(--pc)); }
 /* Día: solo cambia el panel; las tarjetas siguen negras (y las de tu equipo, de su color). */
 [data-style=flip][data-theme=light] .board {
   --ink: #161616; --muted2: #45453f; --ring: #9a9a95;
@@ -429,7 +418,7 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   box-shadow: inset 0 0 0 2px #8a8a8a, inset 0 0 0 4px #f4f4f4, inset 0 0 0 5px #a5a5a0, inset 0 0 0 7px #8f8f8a;
 }
 
-[data-style=flip] .bar { height: calc(26 * var(--u)); gap: calc(8 * var(--u)); margin-inline: calc(var(--r) * .3); /* que los botones no toquen las esquinas redondas */ }
+[data-style=flip] .bar { height: calc(26 * var(--u)); gap: calc(8 * var(--u)); margin-inline: calc(var(--r) * .5); /* que los botones no toquen las esquinas redondas */ }
 [data-style=flip] .bar .icon-btn { width: calc(28 * var(--u)); height: calc(28 * var(--u)); font-size: calc(15 * var(--u)); background: var(--btnbg); color: var(--ink); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 3px var(--ring), inset 0 1px 0 rgba(255,255,255,.15); }
 [data-style=flip] .bar .icon-btn.off { color: var(--muted2); }
 [data-style=flip] :is(.phase, .badge, .bar .spacer) { display: none; }
@@ -467,12 +456,14 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 [data-style=flip] .court > .side .pts { grid-area: 2 / 1 / 3 / 3; }
 [data-style=flip] .tally { display: flex; flex-direction: row-reverse; align-items: center; gap: calc(8 * var(--u)); margin-left: auto; }
 [data-style=flip] :is(.sets, .flag) { display: none; }
-[data-style=flip] .serve { font-size: calc(24 * var(--u)); color: #d9ee2b; filter: drop-shadow(0 0 6px rgba(217,238,43,.55)); }
-[data-style=flip] .name { font: 800 calc(30 * var(--u))/1 var(--disp); letter-spacing: .03em; color: var(--ink); }
+[data-style=flip] .serve { font-size: calc(20 * var(--u)); color: #d9ee2b; filter: drop-shadow(0 0 6px rgba(217,238,43,.55)); }
+[data-style=flip] .name { font: 800 calc(22 * var(--u))/1 var(--disp); letter-spacing: .04em; color: var(--ink); }
 /* Bola de set o de partido: el nombre parpadea (el rótulo de arriba dice cuál). */
 [data-style=flip] .side-head:has(.flag:not(:empty)) .name { display: block; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: .2; } }
 
+/* Fila fija: con una fila «auto», la línea de texto (más alta que la tinta) estiraba la paleta fuera del marco. */
+[data-style=flip] .pts { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 [data-style=flip] .pts span {
   display: flex; width: 100%; height: 100%; padding: 6px; /* hueco para el marco */
   /* Cifras de 0,72em de alto y hasta 0,97em de ancho («AD»): tinta al 86 % del alto o al 90 % del ancho de la tarjeta. */
@@ -483,7 +474,7 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   flex: 1; min-width: 0; position: relative; display: grid; place-items: center; overflow: hidden;
   padding-bottom: .08em; /* centra la tinta: la línea la deja .04em baja */ border-radius: calc(12 * var(--u));
   /* Marco negro alrededor de cada paleta, con un filo de luz. */
-  background: var(--card); box-shadow: var(--cardsh), 0 0 0 5px #0a0a0a, 0 0 0 6px rgba(255,255,255,.16), 0 10px 16px rgba(0,0,0,.5);
+  background: var(--card); box-shadow: var(--cardsh), 0 0 0 5px #0a0a0a, 0 0 0 6px rgba(255,255,255,.16), 0 6px 10px rgba(0,0,0,.45);
   color: #f4f4f4; text-shadow: 0 3px 4px rgba(0,0,0,.35);
 }
 /* Bisagras a los lados de la línea de corte. */
@@ -497,18 +488,35 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 }
 
 @media (orientation: landscape) {
-  [data-style=flip] .court { column-gap: calc(34 * var(--u)); }
-  /* Guion entre los dos bloques, como «40 - 30». */
-  [data-style=flip] .court::after { content: ''; position: absolute; left: 50%; top: calc(calc(23 * var(--u)) + 50%); width: calc(20 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(2 * var(--u)); transform: translate(-50%, -50%); background: var(--ink); }
-  [data-style=flip] .court > .side:last-child { grid-template-columns: auto minmax(0, 1fr); }
-  [data-style=flip] .court > .side:last-child .side-head { grid-area: 1 / 2; flex-direction: row-reverse; }
+  /* Sets y juegos suben a la franja de los botones, junto al centro. Debajo, los nombres en pequeño y,
+     entre ellos, el rótulo (bola de set…). Así las paletas ganan alto. */
+  [data-style=flip] .board { --bh: calc(30 * var(--u)); --nh: calc(22 * var(--u)); }
+  [data-style=flip] .bar { grid-area: 1 / 1; position: relative; z-index: 3; height: var(--bh); }
+  [data-style=flip] .clock { margin-right: auto; }
+  [data-style=flip] .flapmsg { position: absolute; left: 50%; top: calc(100% + 5 * var(--u)); height: var(--nh); max-width: 60%; margin: 0; transform: translateX(-50%); }
+  [data-style=flip] .court { grid-area: 1 / 1 / 3 / 2; column-gap: calc(34 * var(--u)); }
+  /* Guion entre los dos bloques, como «40 - 30», a media altura de las paletas. */
+  [data-style=flip] .court::after { content: ''; position: absolute; left: 50%; top: calc((var(--bh) + var(--nh)) / 2 + 5 * var(--u) + 50%); width: calc(20 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(2 * var(--u)); transform: translate(-50%, -50%); background: var(--ink); }
+  [data-style=flip] .court > .side { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: var(--bh) var(--nh) 1fr; gap: calc(5 * var(--u)) calc(10 * var(--u)); }
+  [data-style=flip] .court > .side .side-head { display: contents; }
+  [data-style=flip] .court > .side .tally { grid-area: 1 / 1 / 2 / 3; justify-self: end; margin: 0; }
+  [data-style=flip] .court > .side .games { grid-area: 1 / 3; }
+  [data-style=flip] .court > .side .serve { grid-area: 2 / 1; align-self: center; font-size: calc(18 * var(--u)); }
+  [data-style=flip] .court > .side .name { grid-area: 2 / 2 / 3 / 4; align-self: center; font-size: calc(20 * var(--u)); }
+  [data-style=flip] .court > .side .pts { grid-area: 3 / 1 / 4 / 4; }
+  [data-style=flip] :is(.games, .tally) > b { width: calc(24 * var(--u)); height: var(--bh); font-size: calc(26 * var(--u)); }
+  [data-style=flip] :is(.games, .tally) small { font-size: calc(13 * var(--u)); }
+  /* Espejo: «SETS 0 JUEGOS 2 - 1 JUEGOS 0 SETS», y el nombre a la derecha. */
   [data-style=flip] .court > .side:last-child .games { grid-area: 1 / 1; }
-  [data-style=flip] .court > .side:last-child .tally { margin-left: 0; margin-right: auto; }
-  /* Espejo: «SETS 0 JUEGOS 2 - 1 JUEGOS 0 SETS». */
+  [data-style=flip] .court > .side:last-child .tally { grid-area: 1 / 2 / 2 / 4; justify-self: start; }
+  [data-style=flip] .court > .side:last-child .serve { grid-area: 2 / 3; }
+  [data-style=flip] .court > .side:last-child .name { grid-area: 2 / 1 / 3 / 3; justify-self: end; }
   [data-style=flip] .court > .side:last-child :is(.games, .tally) { flex-direction: row; }
 }
 /* Vertical: el rótulo baja a su propia fila para que la barra quepa. */
 @media (orientation: portrait) {
+  /* La barra de estado de iOS difumina lo que queda justo debajo: más aire arriba. */
+  .board, [data-style=flip] .board { padding-top: calc(var(--st) + 18px); }
   [data-style=flip] .bar { flex-wrap: wrap; height: auto; row-gap: calc(6 * var(--u)); }
   [data-style=flip] .clock { margin-right: auto; }
   [data-style=flip] .flapmsg { order: 1; flex-basis: 100%; justify-content: center; }
