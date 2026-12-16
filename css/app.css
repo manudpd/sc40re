@@ -487,7 +487,8 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   content: ''; position: absolute; left: 0; right: 0; top: calc(50% - calc(11 * var(--u))); height: calc(22 * var(--u));
   background: linear-gradient(90deg, #5a5a5a 0 calc(6 * var(--u)), transparent calc(6 * var(--u)) calc(100% - calc(6 * var(--u))), #5a5a5a calc(100% - calc(6 * var(--u))));
 }
-[data-style=flip] .t0 .pts b {
+/* Tu equipo: la paleta grande y las de sets y juegos, de su color. */
+[data-style=flip] .t0 :is(.pts b, .games > b, .tally > b) {
   background: linear-gradient(180deg, color-mix(in srgb, var(--c0) 84%, #fff) 0%, var(--c0) 50%, color-mix(in srgb, var(--c0) 78%, #000) 50%, color-mix(in srgb, var(--c0) 90%, #000) 100%);
   color: var(--on0);
 }
