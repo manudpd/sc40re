@@ -80,6 +80,27 @@ Sin asignar nada, valen las flechas: ← ↑ Re Pág = primer equipo, → ↓ Av
 2. Quita el **modo silencio** y sube el volumen si quieres oír la voz.
 3. Si la app avisa de que no mantiene la pantalla encendida: **Ajustes › Pantalla y brillo › Bloqueo automático › Nunca** (necesario en iOS anterior a 18.4).
 
+## App nativa para iPhone (opcional)
+
+La app nativa muestra la misma web y añade dos funciones:
+
+- Los botones de volumen (del iPhone o de un mando selfie) sirven de mando: 1 pulsación = punto del primer equipo, 2 = punto del segundo equipo, 3 o más = deshacer.
+- La pantalla siempre queda encendida durante el partido.
+
+GitHub Actions compila la app en cada cambio ([.github/workflows/ios.yml](.github/workflows/ios.yml)). El IPA sin firmar está en la prerelease [ios-latest](https://github.com/manudpd/sc40re/releases/tag/ios-latest).
+
+### Instalar desde Windows
+
+1. Descarga `SC40RE.ipa` de [ios-latest](https://github.com/manudpd/sc40re/releases/tag/ios-latest).
+2. Instala [Sideloadly](https://sideloadly.io). Instala también iTunes e iCloud desde la web de Apple, no desde Microsoft Store.
+3. Conecta el iPhone con cable. Arrastra el IPA a Sideloadly, escribe tu Apple ID y pulsa **Start**.
+4. En el iPhone, activa **Ajustes › Privacidad y seguridad › Modo de desarrollador** y reinicia.
+5. En el iPhone, confía en tu Apple ID: **Ajustes › General › VPN y gestión de dispositivos**.
+6. Para usar los mandos selfie, activa **Ajustes › Mandos › Mandos selfie (botón de volumen)** en la app.
+
+> Con un Apple ID gratuito, la app deja de abrir a los 7 días. Instálala otra vez con Sideloadly (los datos se conservan). Con una cuenta de desarrollador de pago, dura 1 año.
+> La app nativa guarda el historial y los mandos aparte de la PWA. Asigna los mandos otra vez.
+
 ## Desarrollo
 
 El proyecto está en la carpeta `sc40re`:

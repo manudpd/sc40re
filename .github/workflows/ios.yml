@@ -1,0 +1,61 @@
+# Compila la app nativa sin firmar y publica SC40RE.ipa en la prerelease "ios-latest".
+# Sideloadly la firma con tu Apple ID al instalarla.
+name: iOS
+
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'index.html', 'manifest.webmanifest', 'css/**', 'js/**', 'fonts/**', 'icons/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Copiar la web al bundle
+        run: bash ios/copy-web.sh
+
+      - name: Generar el proyecto con XcodeGen
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+
+      - name: Compilar sin firmar
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project SC40RE.xcodeproj -scheme SC40RE -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee build.log
+
+      # Muestra los errores de Swift en el resumen del run; "nearly matches" = un método delegado que iOS no llamará
+      - name: Resumen de errores
+        if: always()
+        run: |
+          [ -f ios/build.log ] || exit 0
+          grep -E "error:" ios/build.log | sort -u | head -30 | sed 's/^/::error::/' || true
+          grep -E "nearly matches" ios/build.log | sort -u | head -10 | sed 's/^/::warning::/' || true
+
+      - name: Empaquetar el IPA
+        run: |
+          mkdir Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/SC40RE.app Payload/
+          zip -qr SC40RE.ipa Payload
+
+      - name: Publicar en la prerelease ios-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ios-latest --cleanup-tag --yes || true
+          gh release create ios-latest SC40RE.ipa --prerelease --target "$GITHUB_SHA" \
+            --title "SC40RE iOS (última)" \
+            --notes "IPA sin firmar, commit ${GITHUB_SHA::7}. Instálala con Sideloadly: mira el README."
