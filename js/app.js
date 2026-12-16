@@ -1,8 +1,13 @@
 import { newMatch, point, status, pointLabel, setsWon } from './scoring.js';
 import { afterPoint, afterUndo, speak, spanishVoices, setVoice } from './voice.js';
+import { pressGroups } from './presses.js';
 
 const $ = sel => document.querySelector(sel);
 const $$ = sel => [...document.querySelectorAll(sel)];
+
+// App nativa de iOS: la envoltura define SC40RE_NATIVE antes de cargar la página. En la web, native() no hace nada.
+const NATIVE = !!globalThis.SC40RE_NATIVE;
+const native = msg => { if (NATIVE) window.webkit?.messageHandlers?.sc40re?.postMessage(msg); };
 
 const HOLD_MS = 3000;  // mantener pulsado = deshacer
 const GAP_MS = 300;    // pulsaciones separadas por menos de esto = una sola (rebote / auto-repetición del mando)
@@ -23,6 +28,7 @@ const store = {
   theme: 'auto',   // panel de paletas: 'auto' | 'dark' | 'light'
   colors: { flip: ['#E3202A'], classic: ['#C6F135', '#3EC5FF'] }, // en paletas el rival no tiene color
   keys: {},        // tecla -> equipo
+  volumeRemote: false, // app nativa: mandos selfie por el botón de volumen
   voice: true,
   voiceURI: '',    // voz elegida; vacío = la mejor voz en español
   voiceMode: 'full', // 'full' (todo) | 'points' (solo el tanteo del juego)
@@ -81,8 +87,10 @@ function go(name) {
   learning = null;
   boardPress.reset();
   testPress.reset();
+  volume.reset();
   renders()[name]();
   keepAwake(name === 'board');
+  volumeButtons();
   // iOS: sin un elemento con foco, Safari puede no pasar a la página las teclas del mando.
   $('#' + name).focus({ preventScroll: true });
 }
@@ -110,7 +118,7 @@ function renderSetup() {
 function renderHome() {
   // En la app instalada, iOS anterior a 18.4 tiene wakeLock pero no funciona.
   const ios = +(/OS (\d+)_(\d+)/.exec(navigator.userAgent)?.slice(1).join('.') ?? 99);
-  $('#wakeNote').hidden = 'wakeLock' in navigator && isSecureContext && !(navigator.standalone && ios < 18.4);
+  $('#wakeNote').hidden = NATIVE || 'wakeLock' in navigator && isSecureContext && !(navigator.standalone && ios < 18.4);
 
   const m = store.match;
   $('#resume').hidden = !m;
@@ -450,23 +458,49 @@ const keyTeam = id => {
   return (own.includes(0) && own.includes(1) ? store.keys : { ...DEFAULT_KEYS, ...store.keys })[id];
 };
 
+// Tecla de un mando: un solo camino para los eventos del navegador y los de la app nativa.
+function keyDown(id, repeat) {
+  if (screen === 'remotes') logKey('↓', id, repeat);
+  if (learning !== null) { if (!repeat) learnKey(id); return; }
+  const t = keyTeam(id);
+  if (t === undefined || (screen !== 'board' && screen !== 'remotes')) return;
+  $('#' + screen).focus({ preventScroll: true }); // que Enter/Espacio del mando no pulse un botón con foco
+  (screen === 'board' ? boardPress : testPress).down(id, t);
+}
+function keyUp(id) {
+  if (screen === 'remotes') { logKey('↑', id); testPress.up(id); }
+  if (screen === 'board') boardPress.up(id);
+}
+// Tecla que es del marcador: la página no debe hacer nada más con ella (pulsar un botón, desplazar).
+const remoteKey = id => learning !== null || (keyTeam(id) !== undefined && (screen === 'board' || screen === 'remotes'));
+
+// En la app nativa las teclas llegan también como evento nativo: las del navegador solo se anulan (sin puntos dobles).
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const id = keyId(e);
-  if (screen === 'remotes') logKey('↓', id, e.repeat);
-  if (learning !== null) { e.preventDefault(); if (!e.repeat) learnKey(id); return; }
-  const t = keyTeam(id);
-  if (t === undefined || (screen !== 'board' && screen !== 'remotes')) return;
-  e.preventDefault();
-  $('#' + screen).focus({ preventScroll: true }); // que Enter/Espacio del mando no pulse un botón con foco
-  (screen === 'board' ? boardPress : testPress).down(id, t);
+  if (remoteKey(id)) e.preventDefault();
+  if (!NATIVE) keyDown(id, e.repeat);
 });
 addEventListener('keyup', e => {
   const id = keyId(e);
-  if (keyTeam(id) !== undefined && (screen === 'board' || screen === 'remotes')) e.preventDefault();
-  if (screen === 'remotes') logKey('↑', id);
-  if (screen === 'board') boardPress.up(id);
-  if (screen === 'remotes') testPress.up(id);
+  if (remoteKey(id)) e.preventDefault();
+  if (!NATIVE) keyUp(id);
+});
+
+const held = new Set(); // teclas nativas pulsadas: otro «down» del mismo código es auto-repetición
+const typing = () => document.activeElement?.matches('input:not([type=checkbox]), select, textarea');
+if (NATIVE) addEventListener('sc40re-native', ({ detail: d }) => {
+  if (d.type === 'volume') {
+    if (screen !== 'board' && screen !== 'remotes') return;
+    if (screen === 'remotes') logKey('↓', 'Volumen');
+    volume.press();
+  }
+  if (d.type !== 'key') return;
+  const repeat = d.down && held.has(d.code);
+  d.down ? held.add(d.code) : held.delete(d.code);
+  if (typing()) return;
+  if (d.down && [...held].some(c => /^(Meta|Control|Alt)/.test(c))) return; // atajo de teclado, como en el navegador
+  d.down ? keyDown(d.code, repeat) : keyUp(d.code);
 });
 
 // ---------- Mandos ----------
@@ -489,6 +523,10 @@ function renderRemotes() {
     card.classList.toggle('done', learning !== t && !!k[t]);
     card.querySelector('button').textContent = learning === t ? 'Cancelar' : 'Asignar';
   }
+  $('#volumeCard').hidden = !NATIVE;
+  $('#volumeToggle').checked = store.volumeRemote;
+  const n = shown(store.names);
+  $('#volumeHint').textContent = `Todos los mandos selfie envían el mismo botón. 1 pulsación: punto de ${n[0]}. 2 pulsaciones seguidas: punto de ${n[1]}. 3 pulsaciones: deshacer.`;
 }
 
 $$('[data-learn]').forEach(b => b.addEventListener('click', () => {
@@ -526,9 +564,19 @@ const testPress = pressDetector({
 });
 function testOut(t, what) {
   const el = $('#testOut');
-  el.className = `test-out t${t}`;
-  el.textContent = `${shown(store.names)[t]} · ${what}`;
+  el.className = t === null ? 'test-out' : `test-out t${t}`;
+  el.textContent = t === null ? what : `${shown(store.names)[t]} · ${what}`;
 }
+
+// Mandos selfie (app nativa): el botón de volumen hace lo mismo que un mando; en Mandos, solo se prueba.
+const volume = pressGroups({
+  point: t => screen === 'board' ? addPoint(t) : testOut(t, 'punto'),
+  undo: () => screen === 'board' ? undo() : testOut(null, 'deshacer'),
+});
+// La app nativa captura el volumen solo en el marcador y en Mandos (para probar); en el resto, el volumen es normal.
+const volumeButtons = () => native({ type: 'volumeButtons',
+  on: store.volumeRemote && (screen === 'board' || screen === 'remotes') && document.visibilityState === 'visible' });
+$('#volumeToggle').addEventListener('change', e => { store.volumeRemote = e.target.checked; save(); volumeButtons(); });
 
 let logT0 = 0;
 function logKey(dir, id, repeat = false) {
@@ -585,6 +633,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 let wakeLock = null, wakeReq = null, wantAwake = false;
 async function keepAwake(on) {
   wantAwake = on;
+  if (NATIVE) return native({ type: 'keepAwake', on }); // la app nativa desactiva el bloqueo automático de iOS
   if (!on) { wakeLock?.release(); wakeLock = null; return; }
   if (wakeLock || wakeReq || !('wakeLock' in navigator)) return;
   try {
@@ -598,10 +647,11 @@ async function keepAwake(on) {
 }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && wantAwake) keepAwake(true);
-  if (document.visibilityState === 'hidden') { boardPress.reset(); testPress.reset(); }
+  if (document.visibilityState === 'hidden') { boardPress.reset(); testPress.reset(); volume.reset(); held.clear(); }
+  volumeButtons();
 });
 
-if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js');
+if (!NATIVE && 'serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js'); // la app nativa lleva los archivos dentro
 
 // Siempre se abre en la portada: el toque en «Continuar» desbloquea voz y pantalla encendida en iOS.
 go('home');
