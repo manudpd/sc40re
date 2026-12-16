@@ -62,8 +62,8 @@ const shown = names => names.map((n, t) => n || colorName(teamColor(t)));
 applyLook();
 
 // ---------- Navegación ----------
-let screen = 'setup';
-const renders = () => ({ setup: renderSetup, settings: renderSettings, board: renderBoard, remotes: renderRemotes, history: renderHistory });
+let screen = 'home';
+const renders = () => ({ home: renderHome, setup: renderSetup, settings: renderSettings, board: renderBoard, remotes: renderRemotes, history: renderHistory });
 function go(name) {
   screen = name;
   for (const el of $$('.screen')) el.hidden = el.id !== name;
@@ -80,7 +80,7 @@ document.addEventListener('click', e => {
   if (b) go(b.dataset.go);
 });
 
-// ---------- Inicio ----------
+// ---------- Portada y nuevo partido ----------
 function renderSegs() {
   for (const seg of $$('.seg')) {
     const k = seg.dataset.key, v = ROOT_KEYS.includes(k) ? store[k] : store.settings[k];
@@ -94,6 +94,9 @@ function renderSetup() {
   renderSegs();
   $$('.seg.teams button').forEach((b, t) => b.textContent = shown(store.names)[t]);
   $('#finalSetField').hidden = store.settings.sets === 1;
+}
+
+function renderHome() {
   // En la app instalada, iOS anterior a 18.4 tiene wakeLock pero no funciona.
   const ios = +(/OS (\d+)_(\d+)/.exec(navigator.userAgent)?.slice(1).join('.') ?? 99);
   $('#wakeNote').hidden = 'wakeLock' in navigator && isSecureContext && !(navigator.standalone && ios < 18.4);
@@ -198,7 +201,7 @@ $('#btnAbandon').addEventListener('click', () => {
   else if (!confirm('¿Abandonar el partido en curso? No se guardará.')) return;
   store.match = null;
   save();
-  renderSetup();
+  renderHome();
 });
 
 function startMatch(firstServer) {
@@ -233,7 +236,7 @@ const court = $('#court');
 
 function renderBoard() {
   const m = store.match;
-  if (!m) return go('setup');
+  if (!m) return go('home');
   const s = m.state, st = status(s);
   court.replaceChildren(...(m.swapped ? [sides[1], sides[0]] : sides));
   court.classList.toggle('stb', s.tb === 'stb');
@@ -362,7 +365,7 @@ function tick() {
 }
 setInterval(tick, 1000);
 
-$('#btnHome').addEventListener('click', () => go('setup'));
+$('#btnHome').addEventListener('click', () => go('home'));
 $('#btnUndo').addEventListener('click', undo);
 $('#btnSwap').addEventListener('click', () => { store.match.swapped = !store.match.swapped; save(); renderBoard(); });
 $('#btnVoice').addEventListener('click', () => {
@@ -371,7 +374,7 @@ $('#btnVoice').addEventListener('click', () => {
   renderBoard();
   if (store.voice) speak('Voz activada.');
 });
-$('#btnFinalHome').addEventListener('click', () => { archive(); go('setup'); });
+$('#btnFinalHome').addEventListener('click', () => { archive(); go('home'); });
 $('#btnRematch').addEventListener('click', () => {
   const m = store.match;
   archive();
@@ -591,5 +594,5 @@ if ('serviceWorker' in navigator && isSecureContext) {
   navigator.serviceWorker.ready.then(() => { $('#offlineNote').hidden = false; });
 }
 
-// Siempre se abre en inicio: el toque en «Continuar» desbloquea voz y pantalla encendida en iOS.
-go('setup');
+// Siempre se abre en la portada: el toque en «Continuar» desbloquea voz y pantalla encendida en iOS.
+go('home');

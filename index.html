@@ -33,49 +33,71 @@
     </defs>
   </svg>
 
-  <!-- INICIO -->
-  <main id="setup" tabindex="-1" class="screen page">
-    <header class="brand">
-      <img class="logo" src="icons/icon.svg" alt="">
-      <div class="brand-txt"><h1>SC<span class="forty">40</span>RE</h1><p>Marcador de pádel y tenis</p></div>
-      <button class="icon-btn" data-go="history" aria-label="Historial"><svg><use href="#i-history"/></svg></button>
-      <button class="icon-btn" data-go="settings" aria-label="Ajustes"><svg><use href="#i-sliders"/></svg></button>
-    </header>
-
-    <section id="resume" class="card resume" hidden>
-      <div class="resume-txt"><small id="resumeLabel">Partido en curso</small><strong id="resumeScore"></strong></div>
-      <div class="row"><button class="btn" id="btnAbandon">Abandonar</button><button class="btn primary" id="btnResume">Continuar</button></div>
-    </section>
-
-    <div class="cards">
-      <section class="card">
-        <h2>Equipos</h2>
-        <label class="team-input t0"><span class="dot"></span><input id="name0" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
-        <label class="team-input t1"><span class="dot"></span><input id="name1" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
-        <div class="field"><span>Saca primero</span>
-          <div class="seg teams" data-key="firstServer"><button value="0" class="t0"></button><button value="1" class="t1"></button></div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>Formato</h2>
-        <div class="field"><span>En iguales (40-40)</span>
-          <div class="seg" data-key="deuce"><button value="golden">Punto de oro</button><button value="star">Star Point</button><button value="advantage">Ventaja</button></div>
-        </div>
-        <div class="field"><span>Sets</span>
-          <div class="seg" data-key="sets"><button value="1">1 set</button><button value="3">Mejor de 3</button><button value="5">Mejor de 5</button></div>
-        </div>
-        <div class="field" id="finalSetField"><span>Set decisivo</span>
-          <div class="seg" data-key="finalSet"><button value="normal">Set normal</button><button value="supertb">Súper tie-break</button></div>
-        </div>
-      </section>
+  <!-- PORTADA -->
+  <main id="home" tabindex="-1" class="screen home">
+    <div class="home-court" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <g class="land"><rect width="100" height="100"/><path d="M15.25 0V100M84.75 0V100M15.25 50H84.75"/><path class="net" d="M50 0V100"/></g>
+        <g class="port"><rect width="100" height="100"/><path d="M0 15.25H100M0 84.75H100M50 15.25V84.75"/><path class="net" d="M0 50H100"/></g>
+      </svg>
     </div>
 
-    <p id="wakeNote" class="note" hidden>Este navegador no mantiene la pantalla encendida. En el iPhone: Ajustes › Pantalla y brillo › Bloqueo automático › Nunca.</p>
+    <div class="home-hero">
+      <div class="hero">
+        <h1 class="flapword" aria-label="SC40RE">
+          <b style="--i:0">S</b><b style="--i:1">C</b><b class="red" style="--i:2">4</b><b class="red" style="--i:3">0</b><b style="--i:4">R</b><b style="--i:5">E</b>
+          <svg class="hero-ball" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><radialGradient id="heroBall" cx="34%" cy="27%" r="80%"><stop offset="0" stop-color="#FBFFC8"/><stop offset=".22" stop-color="#EEFC6A"/><stop offset=".64" stop-color="#D4EC22"/><stop offset="1" stop-color="#95A90E"/></radialGradient></defs>
+            <circle cx="50" cy="50" r="48" fill="url(#heroBall)"/>
+            <path d="M10.6 10.6C35.6 28.9 35.6 71.1 10.6 89.4M89.4 10.6C64.4 28.9 64.4 71.1 89.4 89.4" transform="rotate(-20 50 50)" fill="none" stroke="#fff" stroke-width="4.8" stroke-linecap="round"/>
+          </svg>
+        </h1>
+        <p class="hero-tag">Marcador de pádel y tenis</p>
+      </div>
+    </div>
 
-    <p id="offlineNote" class="note ok" hidden>✓ Lista para usar sin conexión</p>
+    <div class="home-actions">
+      <section id="resume" class="resume" hidden>
+        <div class="resume-txt"><small id="resumeLabel">Partido en curso</small><strong id="resumeScore"></strong></div>
+        <div class="row"><button class="btn" id="btnAbandon">Abandonar</button><button class="btn primary" id="btnResume">Continuar</button></div>
+      </section>
+      <div class="home-btns">
+        <button class="flapbtn" id="btnNew" data-go="setup"><svg><use href="#i-ball"/></svg>Empezar partido</button>
+        <button class="tile" data-go="settings"><svg><use href="#i-sliders"/></svg>Ajustes</button>
+        <button class="tile" data-go="history"><svg><use href="#i-history"/></svg>Historial</button>
+      </div>
+      <p id="wakeNote" class="note" hidden>Este navegador no mantiene la pantalla encendida. En el iPhone: Ajustes › Pantalla y brillo › Bloqueo automático › Nunca.</p>
+      <p id="offlineNote" class="note ok" hidden>✓ Lista para usar sin conexión</p>
+    </div>
+  </main>
 
-    <div class="cta"><button id="btnStart" class="btn primary big">Empezar partido</button></div>
+  <!-- NUEVO PARTIDO -->
+  <main id="setup" tabindex="-1" class="screen page setup" hidden>
+    <header class="page-head"><button class="icon-btn" data-go="home" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Nuevo partido</h1></header>
+
+    <section class="card teams-card">
+      <h2>Equipos</h2>
+      <label class="team-input t0"><span class="dot"></span><input id="name0" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+      <label class="team-input t1"><span class="dot"></span><input id="name1" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>
+      <div class="field"><span>Saca primero</span>
+        <div class="seg teams" data-key="firstServer"><button value="0" class="t0"></button><button value="1" class="t1"></button></div>
+      </div>
+    </section>
+
+    <section class="card format-card">
+      <h2>Formato</h2>
+      <div class="field"><span>En iguales (40-40)</span>
+        <div class="seg" data-key="deuce"><button value="golden">Punto de oro</button><button value="star">Star Point</button><button value="advantage">Ventaja</button></div>
+      </div>
+      <div class="field"><span>Sets</span>
+        <div class="seg" data-key="sets"><button value="1">1 set</button><button value="3">Mejor de 3</button><button value="5">Mejor de 5</button></div>
+      </div>
+      <div class="field" id="finalSetField"><span>Set decisivo</span>
+        <div class="seg" data-key="finalSet"><button value="normal">Set normal</button><button value="supertb">Súper tie-break</button></div>
+      </div>
+    </section>
+
+    <button id="btnStart" class="flapbtn"><svg><use href="#i-ball"/></svg>Empezar</button>
   </main>
 
   <!-- MARCADOR -->
@@ -122,7 +144,7 @@
 
   <!-- AJUSTES -->
   <main id="settings" tabindex="-1" class="screen page" hidden>
-    <header class="page-head"><button class="icon-btn" data-go="setup" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Ajustes</h1></header>
+    <header class="page-head"><button class="icon-btn" data-go="home" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Ajustes</h1></header>
     <div class="cards">
       <section class="card">
         <h2>Marcador</h2>
@@ -183,7 +205,7 @@
 
   <!-- HISTORIAL -->
   <main id="history" tabindex="-1" class="screen page" hidden>
-    <header class="page-head"><button class="icon-btn" data-go="setup" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Historial</h1></header>
+    <header class="page-head"><button class="icon-btn" data-go="home" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Historial</h1></header>
     <ol id="historyList" class="history"></ol>
     <p id="historyEmpty" class="note">Aún no hay partidos terminados.</p>
     <button class="btn ghost danger" id="btnClearHistory">Borrar historial</button>
