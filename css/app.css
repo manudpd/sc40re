@@ -153,6 +153,9 @@ svg { width: 1em; height: 1em; flex: none; }
 @media (orientation: portrait) {
   .home-court .land { display: none; }
   .home-court .port { display: inline; }
+  /* La pista empieza bajo la barra de estado (iOS difumina esa franja); los botones quedan dentro de la pista, con aire. */
+  .home { --ct: max(10px, var(--st) + min(var(--st), 14px)); --cb: max(var(--sb), 10px); padding: calc(var(--ct) + 16px) 28px calc(var(--cb) + 18px); }
+  .home-court { inset: var(--ct) 12px var(--cb); }
 }
 
 /* ---------- Páginas (nuevo partido, ajustes, mandos, historial) ---------- */
@@ -163,6 +166,7 @@ svg { width: 1em; height: 1em; flex: none; }
   padding: calc(var(--st) + 18px) calc(var(--sr) + 18px) calc(var(--sb) + 18px) calc(var(--sl) + 18px);
   display: flex; flex-direction: column; gap: 16px;
 }
+@media (orientation: portrait) { .page { padding-top: calc(var(--st) + 30px); } } /* bajo la franja difuminada de la barra de estado */
 .page-head { display: flex; align-items: center; gap: 14px; }
 .page-head h1 { font: 800 34px/1 var(--disp); text-transform: uppercase; letter-spacing: .03em; }
 .lead { color: var(--muted); font-size: 15px; }
@@ -443,15 +447,16 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 [data-style=flip] .flapmsg b { width: calc(14 * var(--u)); height: calc(21 * var(--u)); font-size: calc(16 * var(--u)); border-radius: calc(3 * var(--u)); }
 [data-style=flip] .flapmsg i { width: calc(4 * var(--u)); }
 [data-style=flip] :is(.games, .tally) > b { width: calc(30 * var(--u)); height: calc(38 * var(--u)); font-size: calc(32 * var(--u)); }
+[data-style=flip] .games > b { width: calc(40 * var(--u)); height: calc(48 * var(--u)); font-size: calc(44 * var(--u)); } /* juegos: lo que más se mira tras los puntos */
 [data-style=flip] :is(.games, .tally) small { font: 600 calc(15 * var(--u))/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--muted2); }
 
 /* Dos grandes bloques. Cabecera: nombre fuera, sets, y juegos junto al centro (lado derecho en espejo). */
 [data-style=flip] .court { position: relative; }
 [data-style=flip] .court > .side {
   background: none; box-shadow: none; border-radius: 0; padding: 0; overflow: visible;
-  grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: calc(40 * var(--u)) 1fr; gap: calc(6 * var(--u)) calc(12 * var(--u));
+  grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: calc(48 * var(--u)) 1fr; gap: calc(6 * var(--u)) calc(12 * var(--u));
 }
-[data-style=flip] .court > .side .side-head { grid-area: 1 / 1; height: calc(40 * var(--u)); gap: calc(10 * var(--u)); flex-direction: row; }
+[data-style=flip] .court > .side .side-head { grid-area: 1 / 1; height: calc(48 * var(--u)); gap: calc(10 * var(--u)); flex-direction: row; }
 [data-style=flip] .court > .side .games { grid-area: 1 / 2; flex-direction: row-reverse; align-items: center; justify-content: flex-start; gap: calc(8 * var(--u)); }
 [data-style=flip] .court > .side .pts { grid-area: 2 / 1 / 3 / 3; }
 [data-style=flip] .tally { display: flex; flex-direction: row-reverse; align-items: center; gap: calc(8 * var(--u)); margin-left: auto; }
@@ -490,7 +495,7 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 @media (orientation: landscape) {
   /* Sets y juegos suben a la franja de los botones, junto al centro. Debajo, los nombres en pequeño y,
      entre ellos, el rótulo (bola de set…). Así las paletas ganan alto. */
-  [data-style=flip] .board { --bh: calc(30 * var(--u)); --nh: calc(22 * var(--u)); }
+  [data-style=flip] .board { --bh: calc(42 * var(--u)); --nh: calc(22 * var(--u)); }
   [data-style=flip] .bar { grid-area: 1 / 1; position: relative; z-index: 3; height: var(--bh); }
   [data-style=flip] .clock { margin-right: auto; }
   [data-style=flip] .flapmsg { position: absolute; left: 50%; top: calc(100% + 5 * var(--u)); height: var(--nh); max-width: 60%; margin: 0; transform: translateX(-50%); }
@@ -504,8 +509,9 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   [data-style=flip] .court > .side .serve { grid-area: 2 / 1; align-self: center; font-size: calc(18 * var(--u)); }
   [data-style=flip] .court > .side .name { grid-area: 2 / 2 / 3 / 4; align-self: center; font-size: calc(20 * var(--u)); }
   [data-style=flip] .court > .side .pts { grid-area: 3 / 1 / 4 / 4; }
-  [data-style=flip] :is(.games, .tally) > b { width: calc(24 * var(--u)); height: var(--bh); font-size: calc(26 * var(--u)); }
-  [data-style=flip] :is(.games, .tally) small { font-size: calc(13 * var(--u)); }
+  [data-style=flip] .tally > b { width: calc(26 * var(--u)); height: calc(32 * var(--u)); font-size: calc(28 * var(--u)); }
+  [data-style=flip] .games > b { width: calc(34 * var(--u)); height: var(--bh); font-size: calc(38 * var(--u)); }
+  [data-style=flip] :is(.games, .tally) small { font-size: calc(14 * var(--u)); }
   /* Espejo: «SETS 0 JUEGOS 2 - 1 JUEGOS 0 SETS», y el nombre a la derecha. */
   [data-style=flip] .court > .side:last-child .games { grid-area: 1 / 1; }
   [data-style=flip] .court > .side:last-child .tally { grid-area: 1 / 2 / 2 / 4; justify-self: start; }
@@ -515,8 +521,13 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 }
 /* Vertical: el rótulo baja a su propia fila para que la barra quepa. */
 @media (orientation: portrait) {
-  /* La barra de estado de iOS difumina lo que queda justo debajo: más aire arriba. */
-  .board, [data-style=flip] .board { padding-top: calc(var(--st) + 18px); }
+  /* iOS difumina la franja de la barra de estado: el marcador empieza debajo. */
+  .board { padding-top: calc(var(--st) + 30px); }
+  [data-style=flip] .board {
+    --pt: calc(var(--st) + min(var(--st), 14px)); /* sin barra de estado (monitor), arriba del todo */
+    top: var(--pt); padding-top: calc(14px + 4 * var(--u));
+    border-radius: calc(12px + 12 * var(--u)) calc(12px + 12 * var(--u)) var(--r) var(--r);
+  }
   [data-style=flip] .bar { flex-wrap: wrap; height: auto; row-gap: calc(6 * var(--u)); }
   [data-style=flip] .clock { margin-right: auto; }
   [data-style=flip] .flapmsg { order: 1; flex-basis: 100%; justify-content: center; }
@@ -524,6 +535,13 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 }
 @media (max-width: 700px) {
   [data-style=flip] .flapmsg b { width: calc(12 * var(--u)); height: calc(19 * var(--u)); font-size: calc(14 * var(--u)); }
+}
+
+/* App instalada en iOS: en vertical la vista empieza más corta que la pantalla (abajo falta el alto de la barra de estado).
+   100vh es el alto real. En la raíz hace que iOS use la pantalla entera; en las pantallas fijas, que lleguen abajo igualmente. */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  html, body { height: 100vh; }
+  .home, .board { bottom: auto; height: calc(100vh - var(--pt, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
