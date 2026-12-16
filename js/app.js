@@ -49,6 +49,16 @@ function applyLook() {
   });
 }
 lightQuery.addEventListener('change', applyLook);
+
+// Isla o muesca en horizontal: iOS da la misma zona segura a los dos lados; la orientación dice en cuál está.
+// window.orientation 90 = iPhone girado a la izquierda: la parte de arriba (la isla) queda a la izquierda.
+function notchSide() {
+  const o = typeof window.orientation === 'number' ? window.orientation : { 90: 90, 270: -90 }[window.screen.orientation?.angle];
+  document.documentElement.dataset.notch = o === 90 ? 'left' : o === -90 ? 'right' : '';
+}
+notchSide();
+addEventListener('orientationchange', notchSide);
+addEventListener('resize', notchSide);
 // Nombre del color con nombre más parecido (distancia RGB).
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 function colorName(hex) {
@@ -266,7 +276,7 @@ function renderBoard() {
   $('#badge').textContent = s.settings.deuce === 'star' ? 'Star Point' : 'Punto de oro';
   // Paletas: un solo rótulo de letras arriba, lo más importante primero.
   if (flip()) show($('#flapmsg'), st.matchPoint !== null ? 'Bola de partido' : st.setPoint !== null ? 'Bola de set'
-    : st.golden ? $('#badge').textContent : s.winner !== null ? 'Final' : s.tb === 'stb' ? 'Súper tie-break' : s.tb ? 'Tie-break' : `Set ${n}`);
+    : st.golden ? $('#badge').textContent : s.winner !== null ? 'Final' : s.tb === 'stb' ? 'Súper tie-break' : s.tb ? 'Tie-break' : '');
   $('#btnVoice').classList.toggle('off', !store.voice);
   $('#btnVoice use').setAttribute('href', store.voice ? '#i-vol' : '#i-mute');
   tick();

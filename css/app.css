@@ -23,7 +23,8 @@
   /* Unidad del marcador: crece con la pantalla (≈1px en iPhone, ≈1,4px en iPad, ≈2,2px en monitor).
      En horizontal cada equipo tiene medio ancho: la cabecera necesita ≈430 unidades por lado. */
   --u: clamp(.85px, min(100vh / 400, 100vw / 860), 2.6px);
-  --m: calc(3 * var(--u)); /* margen mínimo alrededor del marcador */
+  /* Radio de las esquinas de la pantalla. En iPhone con isla o muesca se parece a la zona segura mayor (47–62 px). */
+  --r: max(var(--st), var(--sl), var(--sr), calc(10 * var(--u)));
   color-scheme: dark;
 }
 
@@ -158,11 +159,9 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 
 /* ---------- Marcador ---------- */
 .board {
-  /* Dentro de la zona segura: nada queda bajo la isla, la muesca ni las esquinas redondas. */
-  /* Abajo solo un tercio de la zona segura: la barrita de inicio puede pasar sobre el marco (no hay nada que tocar ahí). */
-  position: fixed; inset: max(var(--st), var(--m)) max(var(--sr), var(--m)) max(var(--sb) / 3, var(--m)) max(var(--sl), var(--m));
+  position: fixed; inset: 0;
   display: grid; grid-template-rows: auto 1fr; gap: calc(8 * var(--u));
-  padding: 8px 10px 10px;
+  padding: calc(var(--st) + 8px) calc(var(--sr) + 10px) calc(var(--sb) + 10px) calc(var(--sl) + 10px);
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 .bar { display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(44 * var(--u)); }
@@ -294,8 +293,15 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   color: var(--ink);
   background: radial-gradient(circle, #121212 0 1px, transparent 1.6px) 0 0 / 5px 5px, linear-gradient(180deg, #2e2e2e, #1f1f1f);
   box-shadow: inset 0 0 0 2px #5e5e5e, inset 0 0 0 4px #cfcfcf, inset 0 0 0 5px #8a8a8a, inset 0 0 0 7px #121212;
-  padding: calc(7px + calc(4 * var(--u))) calc(7px + calc(8 * var(--u))) calc(7px + calc(7 * var(--u))); border-radius: calc(16 * var(--u)); gap: calc(5 * var(--u));
+  /* Pantalla completa: el marco cromado sigue las esquinas de la pantalla.
+     Arriba, la zona segura (isla en vertical). Abajo, un tercio: la barrita de inicio puede pasar sobre el marco. */
+  --px: calc(7px + 7 * var(--u)); /* marco + aire */
+  border-radius: var(--r); gap: calc(5 * var(--u));
+  padding: max(var(--st), calc(10px + 4 * var(--u))) max(var(--sr), var(--px)) calc(var(--sb) / 3 + var(--px)) max(var(--sl), var(--px));
 }
+/* En horizontal se sabe de qué lado está la isla (app.js): solo ese lado se aparta; el otro llega hasta el marco. */
+[data-style=flip][data-notch=left] .board { padding-left: max(var(--px), var(--sl) - 6px); padding-right: var(--px); }
+[data-style=flip][data-notch=right] .board { padding-right: max(var(--px), var(--sr) - 6px); padding-left: var(--px); }
 /* Día: solo cambia el panel; las tarjetas siguen negras (y las de tu equipo, de su color). */
 [data-style=flip][data-theme=light] .board {
   --ink: #161616; --muted2: #45453f; --ring: #9a9a95;
@@ -304,7 +310,7 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   box-shadow: inset 0 0 0 2px #8a8a8a, inset 0 0 0 4px #f4f4f4, inset 0 0 0 5px #a5a5a0, inset 0 0 0 7px #8f8f8a;
 }
 
-[data-style=flip] .bar { height: calc(26 * var(--u)); gap: calc(8 * var(--u)); }
+[data-style=flip] .bar { height: calc(26 * var(--u)); gap: calc(8 * var(--u)); margin-inline: calc(var(--r) * .3); /* que los botones no toquen las esquinas redondas */ }
 [data-style=flip] .bar .icon-btn { width: calc(28 * var(--u)); height: calc(28 * var(--u)); font-size: calc(15 * var(--u)); background: var(--btnbg); color: var(--ink); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 3px var(--ring), inset 0 1px 0 rgba(255,255,255,.15); }
 [data-style=flip] .bar .icon-btn.off { color: var(--muted2); }
 [data-style=flip] :is(.phase, .badge, .bar .spacer) { display: none; }
