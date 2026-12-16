@@ -33,8 +33,9 @@ function tail(s, names) {
   return out;
 }
 
-// Frase tras un punto. ev = eventos de point().
-export function afterPoint(s, ev, names) {
+// Frase tras un punto. ev = eventos de point(). mode 'points': solo el tanteo del juego; '' = callar.
+export function afterPoint(s, ev, names, mode = 'full') {
+  if (mode === 'points') return ev.game === undefined ? `${pointCall(s, names)}.` : '';
   if (ev.match !== undefined) {
     return `Juego, set y partido, ${names[ev.match]}. ${s.sets.map(x => setText(x, ev.match)).join(', ')}.`;
   }
@@ -52,8 +53,9 @@ export function afterPoint(s, ev, names) {
 }
 
 // Frase tras deshacer: dónde queda el marcador.
-export function afterUndo(s, names) {
+export function afterUndo(s, names, mode = 'full') {
   const fresh = !s.tb && s.points[0] === 0 && s.points[1] === 0;
+  if (mode === 'points') return fresh ? 'Cero iguales.' : `${pointCall(s, names)}.`;
   const where = fresh ? (s.games[0] + s.games[1] ? `${lead(s.games, names)}.` : 'Cero iguales.') : `${pointCall(s, names)}.`;
   return ['Punto anulado.', where, ...tail(s, names)].join(' ');
 }
