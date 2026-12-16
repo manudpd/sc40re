@@ -34,7 +34,7 @@
   </svg>
 
   <!-- INICIO -->
-  <main id="setup" class="screen page">
+  <main id="setup" tabindex="-1" class="screen page">
     <header class="brand">
       <img class="logo" src="icons/icon.svg" alt="">
       <div class="brand-txt"><h1>SC<span class="forty">40</span>RE</h1><p>Marcador de pádel y tenis</p></div>
@@ -79,7 +79,7 @@
   </main>
 
   <!-- MARCADOR -->
-  <main id="board" class="screen board" hidden>
+  <main id="board" tabindex="-1" class="screen board" hidden>
     <header class="bar">
       <button class="icon-btn" id="btnHome" aria-label="Salir al inicio"><svg><use href="#i-home"/></svg></button>
       <span class="clock" id="clock">0:00</span>
@@ -121,7 +121,7 @@
   </template>
 
   <!-- AJUSTES -->
-  <main id="settings" class="screen page" hidden>
+  <main id="settings" tabindex="-1" class="screen page" hidden>
     <header class="page-head"><button class="icon-btn" data-go="setup" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Ajustes</h1></header>
     <div class="cards">
       <section class="card">
@@ -159,7 +159,7 @@
   </main>
 
   <!-- MANDOS -->
-  <main id="remotes" class="screen page" hidden>
+  <main id="remotes" tabindex="-1" class="screen page" hidden>
     <header class="page-head"><button class="icon-btn" data-go="settings" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Mandos</h1></header>
     <p class="lead">Empareja los dos mandos en Ajustes › Bluetooth del iPhone. Después toca <b>Asignar</b> y pulsa el mando de cada equipo. Cada mando tiene que enviar una tecla distinta.</p>
     <div class="cards">
@@ -177,7 +177,7 @@
   </main>
 
   <!-- HISTORIAL -->
-  <main id="history" class="screen page" hidden>
+  <main id="history" tabindex="-1" class="screen page" hidden>
     <header class="page-head"><button class="icon-btn" data-go="setup" aria-label="Volver"><svg><use href="#i-home"/></svg></button><h1>Historial</h1></header>
     <ol id="historyList" class="history"></ol>
     <p id="historyEmpty" class="note">Aún no hay partidos terminados.</p>

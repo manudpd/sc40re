@@ -25,6 +25,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
+.screen:focus { outline: none; }
 html, body { height: 100%; background: var(--bg); color: var(--text); font: 16px/1.4 var(--ui); }
 body { overscroll-behavior: none; touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; touch-action: manipulation; }

@@ -71,6 +71,8 @@ function go(name) {
   testPress.reset();
   renders()[name]();
   keepAwake(name === 'board');
+  // iOS: sin un elemento con foco, Safari puede no pasar a la página las teclas del mando.
+  $('#' + name).focus({ preventScroll: true });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go]');
@@ -232,7 +234,9 @@ function renderBoard() {
     el.querySelector('.name').textContent = shown(m.names)[t];
     el.classList.toggle('serving', s.server === t && s.winner === null);
     const p = pointLabel(s, t);
-    show(el.querySelector('.pts span'), flip() ? p.padStart(2, '0') : p);
+    // Paletas: una sola tarjeta por marcador («40», no «4» y «0»).
+    const pts = el.querySelector('.pts span');
+    if (flip()) pts.innerHTML = `<b>${p}</b>`; else pts.textContent = p;
     el.querySelector('.pts').classList.toggle('ad', !s.tb && s.points[t] === 4);
     el.querySelector('.games b').textContent = s.games[t];
     el.querySelector('.tally b').textContent = setsWon(s)[t];
@@ -432,7 +436,7 @@ addEventListener('keydown', e => {
   const t = keyTeam(id);
   if (t === undefined || (screen !== 'board' && screen !== 'remotes')) return;
   e.preventDefault();
-  document.activeElement?.blur(); // que Enter/Espacio del mando no pulse un botón con foco
+  $('#' + screen).focus({ preventScroll: true }); // que Enter/Espacio del mando no pulse un botón con foco
   (screen === 'board' ? boardPress : testPress).down(id, t);
 });
 addEventListener('keyup', e => {

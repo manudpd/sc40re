@@ -20,7 +20,7 @@ Gratis. Se instala desde Safari y después funciona sin conexión. No necesita A
 - Historial de partidos terminados.
 - Si dejas vacío el nombre de un equipo, se llama como su color (por ejemplo, «Rojo»). En Paletas, el rival se llama «Negro».
 - Dos estilos de marcador, en **Ajustes** (botón de la pantalla de inicio):
-  - **Paletas** (por defecto): tarjetas que pasan sobre un panel perforado. Tu equipo en rojo (puedes elegir otro color); el rival, en tarjetas negras. Panel oscuro, claro o automático (sigue el modo del iPhone).
+  - **Paletas** (por defecto): tarjetas que pasan sobre un panel perforado, una tarjeta grande por marcador (0, 15, 30, 40, AD). Tu equipo en rojo (puedes elegir otro color); el rival, en tarjetas negras. Panel oscuro, claro o automático (sigue el modo del iPhone).
   - **Clásico**: un bloque de color por equipo. Puedes elegir el color de los dos equipos.
 
 ## Instalar en el iPhone (una vez)
@@ -44,10 +44,17 @@ Las actualizaciones llegan solas: la app las descarga cuando la abres con intern
 
 ### Qué comprar
 
-El mando tiene que funcionar como **teclado Bluetooth (HID)** y enviar teclas normales (flechas, Av Pág / Re Pág, Intro, espacio o letras).
+El mando tiene que funcionar **solo como teclado Bluetooth (HID)** y enviar teclas normales (flechas, Av Pág / Re Pág, Intro, espacio o letras).
 
-- **Bueno:** pasapáginas Bluetooth (page turner) o mini teclado de 1 tecla configurable.
-- **No sirve:** el mando de selfie que solo envía "subir volumen". Safari no recibe esa tecla.
+- **Prueba rápida:** con el mando conectado, iOS oculta el teclado de la pantalla. Si el teclado de la pantalla sigue visible, el mando no es un teclado completo y Safari no pasa sus teclas a la app.
+- **Bueno:**
+  - 8BitDo Micro en modo teclado. Las teclas se cambian con la app 8BitDo Ultimate Software del iPhone.
+  - Flic 2 en modo teclado normal (no «Alternative keymap»). Para "mantener 3 s", activa su opción de tiempo real.
+- **No sirve:**
+  - El mando de selfie que solo envía "subir volumen". Safari no recibe esa tecla.
+  - Los anillos de TikTok y otros mandos que imitan toques o un ratón.
+  - Los mandos de "doble modo" (teclado + ratón o multimedia). Desde iOS 18.4–18.5, Safari no pasa sus teclas a la página ([WebKit 290779](https://bugs.webkit.org/show_bug.cgi?id=290779)).
+- **Compra un mando, pruébalo y después compra el segundo.** Prueba en **Ajustes › Mandos Bluetooth › Prueba**: cada pulsación sale en la lista.
 - **Los dos mandos tienen que enviar teclas distintas.** Si compras dos mandos iguales de dos botones, cada jugador usa un botón distinto (p. ej. Rojo el botón izquierdo y Rival el derecho).
 
 ### Configurar
@@ -70,7 +77,11 @@ Sin asignar nada, valen las flechas: ← ↑ Re Pág = primer equipo, → ↓ Av
 
 ## Desarrollo
 
+El proyecto está en la carpeta `sc40re`:
+
 ```
+git clone https://github.com/manudpd/sc40re.git
+cd sc40re
 npm test            # reglas de puntuación y frases de voz
 npm run phone       # servidor HTTPS para instalar en el iPhone (puertos 8080 y 8443)
 ```
