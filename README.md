@@ -14,7 +14,8 @@ Gratis. Se instala desde Safari y después funciona sin conexión. No necesita A
 - Punto de oro, Star Point (FIP 2026: decide el 3.er iguales) o ventaja.
 - 1, 3 o 5 sets. Tie-break a 7 en el 6-6. Set decisivo normal o súper tie-break a 10.
 - Saque, cambios de lado, bola de set y bola de partido automáticos.
-- Voz en español tras cada punto (por el altavoz del iPhone o por un altavoz Bluetooth).
+- Voz en español tras cada punto (por el altavoz del iPhone o por un altavoz Bluetooth). Elige la voz en **Ajustes › Voz**.
+- Se adapta a iPhone, iPad y monitor. En iPhone, nada queda bajo la isla, la muesca ni las esquinas redondas.
 - Pantalla siempre encendida durante el partido.
 - El partido se guarda tras cada punto: si cierras la app, sigue donde estaba.
 - Historial de partidos terminados.
@@ -47,11 +48,11 @@ Las actualizaciones llegan solas: la app las descarga cuando la abres con intern
 El mando tiene que funcionar **solo como teclado Bluetooth (HID)** y enviar teclas normales (flechas, Av Pág / Re Pág, Intro, espacio o letras).
 
 - **Prueba rápida:** con el mando conectado, iOS oculta el teclado de la pantalla. Si el teclado de la pantalla sigue visible, el mando no es un teclado completo y Safari no pasa sus teclas a la app.
-- **Bueno:**
-  - 8BitDo Micro en modo teclado. Las teclas se cambian con la app 8BitDo Ultimate Software del iPhone.
-  - Flic 2 en modo teclado normal (no «Alternative keymap»). Para "mantener 3 s", activa su opción de tiempo real.
+- **Bueno (un solo botón):**
+  - Flic 2 en modo teclado normal (no «Alternative keymap»). En la app de Flic, asigna a cada botón una tecla distinta. Para "mantener 3 s", activa su opción de tiempo real.
+  - Botón propio: placa Seeed XIAO nRF52840, un pulsador y una batería LiPo pequeña, en una caja impresa en 3D. Funciona como teclado Bluetooth puro y cada botón envía su tecla.
 - **No sirve:**
-  - El mando de selfie que solo envía "subir volumen". Safari no recibe esa tecla.
+  - El mando de selfie. Envía "subir volumen" y Safari no recibe esa tecla. (Las apps nativas, como ScoreBot, sí la reciben.)
   - Los anillos de TikTok y otros mandos que imitan toques o un ratón.
   - Los mandos de "doble modo" (teclado + ratón o multimedia). Desde iOS 18.4–18.5, Safari no pasa sus teclas a la página ([WebKit 290779](https://bugs.webkit.org/show_bug.cgi?id=290779)).
 - **Compra un mando, pruébalo y después compra el segundo.** Prueba en **Ajustes › Mandos Bluetooth › Prueba**: cada pulsación sale en la lista.

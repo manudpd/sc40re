@@ -58,21 +58,35 @@ export function afterUndo(s, names) {
   return ['Punto anulado.', where, ...tail(s, names)].join(' ');
 }
 
-let voice = null;
+// Nombre sin tildes: iOS puede escribir «Mónica» con el acento aparte (o + ´).
+const plain = v => `${v.name} ${v.voiceURI}`.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const lang = v => v.lang.replace('_', '-');
+// Voces multilingües de iOS (Eddy, Flo, Reed…): leen español con acento extranjero. Van al final.
+const FOREIGN = /eloquence|\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/;
+const rank = v => FOREIGN.test(plain(v)) ? -1
+  : (lang(v) === 'es-ES' ? 4 : 0) + (/premium/.test(plain(v)) ? 3 : /enhanced|mejorad/.test(plain(v)) ? 2 : 0)
+    + (/monica|marisol|jorge/.test(plain(v)) ? 1 : 0);
+
+// Voces en español del aparato, la mejor primero.
+export const spanishVoices = () => 'speechSynthesis' in globalThis
+  ? speechSynthesis.getVoices().filter(v => /^es([-_]|$)/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))
+  : [];
+
+let voice = null, chosen = '';
 const pickVoice = () => {
-  const vs = speechSynthesis.getVoices().filter(v => v.lang?.startsWith('es'));
-  voice = vs.find(v => v.lang === 'es-ES' && /premium|enhanced|mejorad/i.test(v.name))
-    ?? vs.find(v => /M[oó]nica|Marisol|Jorge/.test(v.name)) // evita voces de broma (Eddy, Grandpa…)
-    ?? vs.find(v => v.lang === 'es-ES') ?? vs[0] ?? null;
+  const vs = spanishVoices();
+  voice = vs.find(v => v.voiceURI === chosen) ?? vs[0] ?? null;
 };
+// Voz elegida en Ajustes (voiceURI); vacío = la mejor.
+export function setVoice(uri) { chosen = uri; voice = null; }
 
 export function speak(text) {
-  if (!('speechSynthesis' in window)) return;
+  if (!('speechSynthesis' in globalThis)) return;
   if (!voice) pickVoice();
   // La última frase manda. cancel() solo si hace falta: en iOS puede cortar el speak() siguiente.
   if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = voice?.lang ?? 'es-ES';
+  u.lang = voice ? lang(voice) : 'es-ES'; // iOS ignora lang sin voz: por eso se busca una voz real
   if (voice) u.voice = voice;
   u.rate = 1.02;
   speechSynthesis.speak(u);
@@ -81,6 +95,7 @@ export function speak(text) {
 // iOS 17+: que la voz suene aunque el iPhone esté en silencio.
 if (typeof navigator !== 'undefined' && navigator.audioSession) navigator.audioSession.type = 'playback';
 
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+if ('speechSynthesis' in globalThis) {
+  speechSynthesis.getVoices(); // iOS carga la lista tarde: que empiece ya
   speechSynthesis.addEventListener?.('voiceschanged', pickVoice);
 }

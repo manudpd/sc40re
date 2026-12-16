@@ -20,6 +20,10 @@
   --sr: env(safe-area-inset-right, 0px);
   --st: env(safe-area-inset-top, 0px);
   --sb: env(safe-area-inset-bottom, 0px);
+  /* Unidad del marcador: crece con la pantalla (≈1px en iPhone, ≈1,4px en iPad, ≈2,2px en monitor).
+     En horizontal cada equipo tiene medio ancho: la cabecera necesita ≈430 unidades por lado. */
+  --u: clamp(.85px, min(100vh / 400, 100vw / 860), 2.6px);
+  --m: calc(3 * var(--u)); /* margen mínimo alrededor del marcador */
   color-scheme: dark;
 }
 
@@ -46,6 +50,7 @@ svg { width: 1em; height: 1em; flex: none; }
 .btn.danger { color: var(--danger); }
 .row { display: flex; gap: 10px; }
 .row .btn { flex: 1; }
+.row .select { flex: 3; min-width: 0; height: 50px; padding: 0 14px; border-radius: 15px; background: var(--bg); border: 1px solid var(--line); color: var(--text); font: 500 16px var(--ui); }
 .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); flex: none; }
 .note { color: var(--muted); font-size: 14px; text-align: center; padding: 6px 12px; }
 .note.warn { color: var(--gold); }
@@ -153,13 +158,14 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 
 /* ---------- Marcador ---------- */
 .board {
-  position: fixed; inset: 0;
-  display: grid; grid-template-rows: auto 1fr; gap: 8px;
-  padding: calc(var(--st) + 8px) calc(var(--sr) + 10px) calc(var(--sb) + 10px) calc(var(--sl) + 10px);
+  /* Dentro de la zona segura: nada queda bajo la isla, la muesca ni las esquinas redondas. */
+  position: fixed; inset: max(var(--st), var(--m)) max(var(--sr), var(--m)) max(var(--sb), var(--m)) max(var(--sl), var(--m));
+  display: grid; grid-template-rows: auto 1fr; gap: calc(8 * var(--u));
+  padding: 8px 10px 10px;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
-.bar { display: flex; align-items: center; gap: 10px; height: 44px; }
-.bar .icon-btn { width: 40px; height: 40px; font-size: 20px; background: var(--panel); }
+.bar { display: flex; align-items: center; gap: calc(10 * var(--u)); height: calc(44 * var(--u)); }
+.bar .icon-btn { width: calc(40 * var(--u)); height: calc(40 * var(--u)); font-size: calc(20 * var(--u)); background: var(--panel); }
 .bar .icon-btn.off { color: var(--muted); }
 .clock { font: 600 22px/1 var(--disp); font-variant-numeric: tabular-nums; letter-spacing: .04em; min-width: 3.2em; }
 .phase { font: 600 17px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 7px 12px; border: 1px solid var(--line); border-radius: 99px; }
@@ -259,6 +265,7 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 }
 /* Vertical: equipos uno encima del otro. */
 @media (orientation: portrait) {
+  :root { --u: clamp(.85px, min(100vw / 400, 100vh / 860), 2.6px); }
   .court { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
   .phase { display: none; }
   .games b { font-size: clamp(48px, 9vh, 100px); }
@@ -286,6 +293,7 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   color: var(--ink);
   background: radial-gradient(circle, #121212 0 1px, transparent 1.6px) 0 0 / 5px 5px, linear-gradient(180deg, #2e2e2e, #1f1f1f);
   box-shadow: inset 0 0 0 2px #5e5e5e, inset 0 0 0 4px #cfcfcf, inset 0 0 0 5px #8a8a8a, inset 0 0 0 7px #121212;
+  padding: calc(6px + calc(8 * var(--u))) calc(6px + calc(10 * var(--u))) calc(6px + calc(10 * var(--u))); border-radius: calc(16 * var(--u));
 }
 /* Día: solo cambia el panel; las tarjetas siguen negras (y las de tu equipo, de su color). */
 [data-style=flip][data-theme=light] .board {
@@ -294,67 +302,66 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   background: radial-gradient(circle, #b0b0aa 0 1px, transparent 1.6px) 0 0 / 5px 5px, linear-gradient(180deg, #ddddd9, #c8c8c3);
   box-shadow: inset 0 0 0 2px #8a8a8a, inset 0 0 0 4px #f4f4f4, inset 0 0 0 5px #a5a5a0, inset 0 0 0 7px #8f8f8a;
 }
-/* App instalada en iPhone: el marco cromado sigue las esquinas redondas de la pantalla. */
-@media (display-mode: standalone) { [data-style=flip] .board { border-radius: 44px; } }
 
 [data-style=flip] .bar .icon-btn { background: var(--btnbg); color: var(--ink); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 3px var(--ring), inset 0 1px 0 rgba(255,255,255,.15); }
 [data-style=flip] .bar .icon-btn.off { color: var(--muted2); }
 [data-style=flip] :is(.phase, .badge, .bar .spacer) { display: none; }
-[data-style=flip] .flapmsg { display: flex; align-items: center; gap: 3px; margin: 0 auto; min-width: 0; overflow: hidden; }
-[data-style=flip] .clock { display: flex; align-items: center; gap: 3px; min-width: 0; }
+[data-style=flip] .flapmsg { display: flex; align-items: center; gap: calc(3 * var(--u)); margin: 0 auto; min-width: 0; overflow: hidden; }
+[data-style=flip] .clock { display: flex; align-items: center; gap: calc(3 * var(--u)); min-width: 0; }
 
 /* Tarjetas pequeñas: tiempo, rótulo, juegos y sets. */
 [data-style=flip] :is(.clock, .flapmsg) b,
 [data-style=flip] :is(.games, .tally) > b {
   position: relative; flex: none; display: grid; place-items: center; overflow: hidden;
-  width: 22px; height: 32px; padding-bottom: .2em; border-radius: 4px;
+  width: calc(22 * var(--u)); height: calc(32 * var(--u)); padding-bottom: .2em; border-radius: calc(4 * var(--u));
   background: var(--card); box-shadow: var(--cardsh), 0 2px 4px rgba(0,0,0,.45);
-  font: 800 26px/1 var(--disp); color: #f4f4f4; text-transform: uppercase;
+  font: 800 calc(26 * var(--u))/1 var(--disp); color: #f4f4f4; text-transform: uppercase;
 }
 [data-style=flip] :is(.clock, .flapmsg) b::before,
 [data-style=flip] :is(.games, .tally) > b::before,
 [data-style=flip] .pts b::before {
   content: ''; position: absolute; left: 0; right: 0; top: calc(50% - var(--split, 1px) / 2); height: var(--split, 1px); background: rgba(0,0,0,.75);
 }
-[data-style=flip] .clock i { font: 800 24px/1 var(--disp); }
-[data-style=flip] .flapmsg b { width: 19px; height: 30px; font-size: 22px; }
-[data-style=flip] .flapmsg i { width: 6px; }
-[data-style=flip] :is(.games, .tally) > b { width: 30px; height: 40px; font-size: 34px; }
-[data-style=flip] :is(.games, .tally) small { font: 600 15px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--muted2); }
+[data-style=flip] .clock i { font: 800 calc(24 * var(--u))/1 var(--disp); }
+[data-style=flip] .flapmsg b { width: calc(19 * var(--u)); height: calc(30 * var(--u)); font-size: calc(22 * var(--u)); }
+[data-style=flip] .flapmsg i { width: calc(6 * var(--u)); }
+[data-style=flip] :is(.games, .tally) > b { width: calc(30 * var(--u)); height: calc(40 * var(--u)); font-size: calc(34 * var(--u)); }
+[data-style=flip] :is(.games, .tally) small { font: 600 calc(15 * var(--u))/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--muted2); }
 
 /* Dos grandes bloques. Cabecera: nombre fuera, sets, y juegos junto al centro (lado derecho en espejo). */
 [data-style=flip] .court { position: relative; }
 [data-style=flip] .court > .side {
-  background: none; box-shadow: none; border-radius: 14px; padding: 0;
-  grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 44px 1fr; gap: 8px 12px;
+  background: none; box-shadow: none; border-radius: 0; padding: 0; overflow: visible;
+  grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: calc(44 * var(--u)) 1fr; gap: calc(8 * var(--u)) calc(12 * var(--u));
 }
-[data-style=flip] .court > .side .side-head { grid-area: 1 / 1; height: 44px; flex-direction: row; }
-[data-style=flip] .court > .side .games { grid-area: 1 / 2; flex-direction: row-reverse; align-items: center; justify-content: flex-start; gap: 8px; }
+[data-style=flip] .court > .side .side-head { grid-area: 1 / 1; height: calc(44 * var(--u)); gap: calc(10 * var(--u)); flex-direction: row; }
+[data-style=flip] .court > .side .games { grid-area: 1 / 2; flex-direction: row-reverse; align-items: center; justify-content: flex-start; gap: calc(8 * var(--u)); }
 [data-style=flip] .court > .side .pts { grid-area: 2 / 1 / 3 / 3; }
-[data-style=flip] .tally { display: flex; flex-direction: row-reverse; align-items: center; gap: 8px; margin-left: auto; }
+[data-style=flip] .tally { display: flex; flex-direction: row-reverse; align-items: center; gap: calc(8 * var(--u)); margin-left: auto; }
 [data-style=flip] :is(.sets, .flag) { display: none; }
-[data-style=flip] .serve { font-size: 24px; color: #d9ee2b; filter: drop-shadow(0 0 6px rgba(217,238,43,.55)); }
-[data-style=flip] .name { font: 800 30px/1 var(--disp); letter-spacing: .03em; color: var(--ink); }
+[data-style=flip] .serve { font-size: calc(24 * var(--u)); color: #d9ee2b; filter: drop-shadow(0 0 6px rgba(217,238,43,.55)); }
+[data-style=flip] .name { font: 800 calc(30 * var(--u))/1 var(--disp); letter-spacing: .03em; color: var(--ink); }
 /* Bola de set o de partido: el nombre parpadea (el rótulo de arriba dice cuál). */
 [data-style=flip] .side-head:has(.flag:not(:empty)) .name { display: block; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: .2; } }
 
 [data-style=flip] .pts span {
-  display: flex; gap: 18px; width: 100%; height: 100%; padding: 6px; /* hueco para el marco */
-  font: 800 min(78cqh, 64cqw)/1 var(--disp); /* 1,2em + 12px de marco caben en el alto */ letter-spacing: 0; text-shadow: none;
+  display: flex; width: 100%; height: 100%; padding: 6px; /* hueco para el marco */
+  /* Cifras de 0,72em de alto y hasta 0,97em de ancho («AD»): tinta al 80 % del alto o al 86 % del ancho de la tarjeta. */
+  font: 800 min(111cqh - 13px, 88.7cqw - 11px)/.8 var(--disp); letter-spacing: 0; text-shadow: none;
 }
 [data-style=flip] .pts b {
-  --split: 3px;
+  --split: max(2px, calc(3 * var(--u)));
   flex: 1; min-width: 0; position: relative; display: grid; place-items: center; overflow: hidden;
-  padding-bottom: .2em; border-radius: 12px;
+  padding-bottom: .08em; /* centra la tinta: la línea la deja .04em baja */ border-radius: calc(12 * var(--u));
   /* Marco negro alrededor de cada paleta, con un filo de luz. */
   background: var(--card); box-shadow: var(--cardsh), 0 0 0 5px #0a0a0a, 0 0 0 6px rgba(255,255,255,.16), 0 10px 16px rgba(0,0,0,.5);
   color: #f4f4f4; text-shadow: 0 3px 4px rgba(0,0,0,.35);
 }
 /* Bisagras a los lados de la línea de corte. */
 [data-style=flip] .pts b::after {
-  content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 11px); height: 22px;
-  background: linear-gradient(90deg, #5a5a5a 0 6px, transparent 6px calc(100% - 6px), #5a5a5a calc(100% - 6px));
+  content: ''; position: absolute; left: 0; right: 0; top: calc(50% - calc(11 * var(--u))); height: calc(22 * var(--u));
+  background: linear-gradient(90deg, #5a5a5a 0 calc(6 * var(--u)), transparent calc(6 * var(--u)) calc(100% - calc(6 * var(--u))), #5a5a5a calc(100% - calc(6 * var(--u))));
 }
 [data-style=flip] .t0 .pts b {
   background: linear-gradient(180deg, color-mix(in srgb, var(--c0) 84%, #fff) 0%, var(--c0) 50%, color-mix(in srgb, var(--c0) 78%, #000) 50%, color-mix(in srgb, var(--c0) 90%, #000) 100%);
@@ -362,9 +369,9 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 }
 
 @media (orientation: landscape) {
-  [data-style=flip] .court { column-gap: 44px; }
+  [data-style=flip] .court { column-gap: calc(44 * var(--u)); }
   /* Guion entre los dos bloques, como «40 - 30». */
-  [data-style=flip] .court::after { content: ''; position: absolute; left: 50%; top: calc(26px + 50%); width: 22px; height: 8px; border-radius: 2px; transform: translate(-50%, -50%); background: var(--ink); }
+  [data-style=flip] .court::after { content: ''; position: absolute; left: 50%; top: calc(calc(26 * var(--u)) + 50%); width: calc(22 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(2 * var(--u)); transform: translate(-50%, -50%); background: var(--ink); }
   [data-style=flip] .court > .side:last-child { grid-template-columns: auto minmax(0, 1fr); }
   [data-style=flip] .court > .side:last-child .side-head { grid-area: 1 / 2; flex-direction: row-reverse; }
   [data-style=flip] .court > .side:last-child .games { grid-area: 1 / 1; }
@@ -372,12 +379,12 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 }
 /* Vertical: el rótulo baja a su propia fila para que la barra quepa. */
 @media (orientation: portrait) {
-  [data-style=flip] .bar { flex-wrap: wrap; height: auto; row-gap: 10px; }
+  [data-style=flip] .bar { flex-wrap: wrap; height: auto; row-gap: calc(10 * var(--u)); }
   [data-style=flip] .clock { margin-right: auto; }
   [data-style=flip] .flapmsg { order: 1; flex-basis: 100%; justify-content: center; }
 }
 @media (max-width: 700px) {
-  [data-style=flip] .flapmsg b { width: 15px; height: 26px; font-size: 18px; }
+  [data-style=flip] .flapmsg b { width: calc(15 * var(--u)); height: calc(26 * var(--u)); font-size: calc(18 * var(--u)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

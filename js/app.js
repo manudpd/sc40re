@@ -1,5 +1,5 @@
 import { newMatch, point, status, pointLabel, setsWon } from './scoring.js';
-import { afterPoint, afterUndo, speak } from './voice.js';
+import { afterPoint, afterUndo, speak, spanishVoices, setVoice } from './voice.js';
 
 const $ = sel => document.querySelector(sel);
 const $$ = sel => [...document.querySelectorAll(sel)];
@@ -24,6 +24,7 @@ const store = {
   colors: { flip: ['#E3202A'], classic: ['#C6F135', '#3EC5FF'] }, // en paletas el rival no tiene color
   keys: {},        // tecla -> equipo
   voice: true,
+  voiceURI: '',    // voz elegida; vacío = la mejor voz en español
   match: null,     // { state, past[], names, firstServer, start, end?, swapped }
   history: [],
 };
@@ -140,6 +141,11 @@ for (const seg of $$('.seg')) {
   });
 }
 $('#voiceToggle').addEventListener('change', e => { store.voice = e.target.checked; save(); });
+setVoice(store.voiceURI);
+const voiceSample = () => speak(`Quince cero. Juego ${shown(store.names)[0]}.`);
+$('#voiceSel').addEventListener('change', e => { store.voiceURI = e.target.value; save(); setVoice(store.voiceURI); voiceSample(); });
+$('#voiceTest').addEventListener('click', voiceSample);
+if ('speechSynthesis' in globalThis) speechSynthesis.addEventListener?.('voiceschanged', () => { if (screen === 'settings') renderSettings(); });
 
 // ---------- Ajustes ----------
 function renderSettings() {
@@ -159,6 +165,9 @@ function renderSettings() {
       + `<label class="sw custom${preset ? '' : ' on'}" style="--sw:${preset ? 'transparent' : cur}"><input type="color" value="${cur.toLowerCase() || '#ffffff'}" aria-label="Otro color"></label>`;
   }
   $('#voiceToggle').checked = store.voice;
+  const vs = spanishVoices(), sel = $('#voiceSel');
+  sel.replaceChildren(...(vs.length ? vs.map(v => new Option(`${v.name} · ${v.lang}`, v.voiceURI)) : [new Option('Voz del sistema', '')]));
+  sel.value = vs.some(v => v.voiceURI === store.voiceURI) ? store.voiceURI : vs[0]?.voiceURI ?? '';
   $('#remotesSummary').textContent = remotesSummary();
 }
 function setColor(t, c) {

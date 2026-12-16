@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { newMatch, point } from '../js/scoring.js';
-import { afterPoint, afterUndo } from '../js/voice.js';
+import { afterPoint, afterUndo, spanishVoices } from '../js/voice.js';
 
 const N = ['Verde', 'Azul'];
 const g = (t, n = 1) => String(t).repeat(4 * n);
@@ -35,4 +35,16 @@ test('voz: deshacer dice dónde queda el marcador', () => {
   assert.equal(afterUndo(newMatch(), N), 'Punto anulado. Cero iguales.');
   const s = point(point(newMatch(), 0).state, 0).state;
   assert.equal(afterUndo(s, N), 'Punto anulado. treinta cero.');
+});
+
+test('voz: español nativo primero, voces multilingües al final', () => {
+  const v = (name, lang, voiceURI = name) => ({ name, lang, voiceURI });
+  globalThis.speechSynthesis = { getVoices: () => [
+    v('Eddy (Español (España))', 'es-ES', 'com.apple.eloquence.es-ES.Eddy'),
+    v('Samantha', 'en-US'),
+    v('Paulina', 'es-MX'),
+    v('Mo\u0301nica', 'es-ES', 'com.apple.voice.compact.es-ES.Monica'), // tilde aparte, como en iOS
+  ] };
+  try { assert.deepEqual(spanishVoices().map(x => x.name), ['Mo\u0301nica', 'Paulina', 'Eddy (Español (España))']); }
+  finally { delete globalThis.speechSynthesis; }
 });
