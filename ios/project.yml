@@ -1,0 +1,40 @@
+# XcodeGen: `cd ios && xcodegen generate` (antes: `bash ios/copy-web.sh` desde la raíz)
+name: SC40RE
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+targets:
+  SC40RE:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: SC40RE
+        excludes:
+          - "www"
+          - "www/**"
+          - "Info.plist"
+      # Referencia de carpeta: el bundle lleva www/index.html, www/js/...
+      - path: SC40RE/www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.manudpd.sc40re
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: SC40RE/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_IDENTITY: ""
+schemes:
+  SC40RE:
+    build:
+      targets:
+        SC40RE: all
+    run:
+      config: Debug
+    archive:
+      config: Release

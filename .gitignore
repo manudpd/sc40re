@@ -1,3 +1,6 @@
 .certs/
 node_modules/
 graphify-out/
+ios/SC40RE/www/
+ios/SC40RE.xcodeproj/
+ios/build/
