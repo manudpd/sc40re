@@ -14,8 +14,11 @@ Gratis. Se instala desde Safari y después funciona sin conexión. No necesita A
 - Punto de oro, Star Point (FIP 2026: decide el 3.er iguales) o ventaja.
 - 1, 3 o 5 sets. Tie-break a 7 en el 6-6. Set decisivo normal o súper tie-break a 10.
 - Saque, cambios de lado, bola de set y bola de partido automáticos.
-- Voz en español tras cada punto (por el altavoz del iPhone o por un altavoz Bluetooth). Elige la voz en **Ajustes › Voz**.
-- Se adapta a iPhone, iPad y monitor. En iPhone, nada queda bajo la isla, la muesca ni las esquinas redondas.
+- Voz en español tras cada punto (por el altavoz del iPhone o por un altavoz Bluetooth). En **Ajustes**:
+  - **Narración completa**: puntos, juegos, sets, cambios de lado, bola de set y de partido.
+  - **Solo puntos**: solo el tanteo del juego («quince cero», «iguales», «ventaja Rojo»).
+  - **Voz**: elige la voz en español y pruébala.
+- Marcador a pantalla completa en iPhone, iPad y monitor. En iPhone, el marco sigue las esquinas de la pantalla y solo el lado de la isla deja margen.
 - Pantalla siempre encendida durante el partido.
 - El partido se guarda tras cada punto: si cierras la app, sigue donde estaba.
 - Historial de partidos terminados.
