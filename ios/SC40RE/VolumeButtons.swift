@@ -58,8 +58,10 @@ final class VolumeButtons: NSObject {
     }
 
     private func changed(to new: Float?, from old: Float?) {
-        // El cambio que provoca nuestro propio reset llega con el valor base: se ignora
-        guard isOn, let new = new, new != old, abs(new - base) > 0.01 else { return }
+        // El cambio que provoca nuestro propio reset llega con el valor base: se ignora.
+        // Solo cuenta un paso de 1/16: un cambio de ruta de audio o el Centro de control salta otra cantidad
+        guard isOn, let new = new, new != old, abs(new - base) > 0.01,
+              abs(abs(new - (old ?? base)) - 1.0 / 16) < 0.01 else { return }
         onPress(new > (old ?? base) ? "up" : "down")
         reset()
     }

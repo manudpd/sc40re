@@ -82,7 +82,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKUIDel
     }
 
     // Sin esto, confirm() devuelve false en WKWebView (nuevo partido, abandonar, borrar historial)
-    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor @Sendable (Bool) -> Void) {
         let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "Cancelar", style: .cancel) { _ in completionHandler(false) })
         alert.addAction(UIAlertAction(title: "Aceptar", style: .default) { _ in completionHandler(true) })
