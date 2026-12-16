@@ -97,5 +97,6 @@ Al cambiar cualquier archivo, sube `VERSION` en [sw.js](sw.js). Si no, el iPhone
 |---|---|
 | [js/scoring.js](js/scoring.js) | Reglas de puntuación (funciones puras) |
 | [js/voice.js](js/voice.js) | Frases en español y síntesis de voz |
+| [js/presses.js](js/presses.js) | Agrupa pulsaciones de volumen (app nativa) |
 | [js/app.js](js/app.js) | Pantallas, mandos, guardado, pantalla encendida |
 | [css/app.css](css/app.css) | Diseño |
