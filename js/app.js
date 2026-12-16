@@ -12,7 +12,7 @@ const PALETTE = [['#E3202A', 'Rojo'], ['#FF6B1A', 'Naranja'], ['#FFC21A', 'Amari
   ['#3EC5FF', 'Celeste'], ['#2563EB', 'Azul'], ['#A855F7', 'Morado'], ['#EC4899', 'Rosa'], ['#F4F4F4', 'Blanco']];
 // Más nombres, solo para nombrar un color elegido a mano.
 const NAMED = [...PALETTE, ['#111111', 'Negro'], ['#808080', 'Gris'], ['#8B5A2B', 'Marrón']];
-const ROOT_KEYS = ['firstServer', 'style', 'theme']; // ajustes fuera de las reglas del partido
+const ROOT_KEYS = ['firstServer', 'style', 'theme', 'voiceMode']; // ajustes fuera de las reglas del partido
 
 // ---------- Datos guardados ----------
 const store = {
@@ -25,6 +25,7 @@ const store = {
   keys: {},        // tecla -> equipo
   voice: true,
   voiceURI: '',    // voz elegida; vacío = la mejor voz en español
+  voiceMode: 'full', // 'full' (todo) | 'points' (solo el tanteo del juego)
   match: null,     // { state, past[], names, firstServer, start, end?, swapped }
   history: [],
 };
@@ -190,7 +191,7 @@ $('#btnStart').addEventListener('click', () => {
 });
 $('#btnResume').addEventListener('click', () => {
   go('board');
-  if (store.match.state.winner === null) say('Partido reanudado.');
+  if (store.match.state.winner === null && !onlyPoints()) say('Partido reanudado.');
 });
 $('#btnAbandon').addEventListener('click', () => {
   const m = store.match;
@@ -208,7 +209,7 @@ function startMatch(firstServer) {
   };
   save();
   go('board');
-  say(`Empieza el partido. Saca ${shown(store.names)[firstServer]}.`);
+  if (!onlyPoints()) say(`Empieza el partido. Saca ${shown(store.names)[firstServer]}.`);
 }
 
 // Pasa el partido terminado al historial.
@@ -297,20 +298,20 @@ function addPoint(t) {
   renderBoard();
   flash(t);
   showEvents(state, ev);
-  say(afterPoint(state, ev, shown(m.names)));
+  say(afterPoint(state, ev, shown(m.names), store.voiceMode));
   if (!wakeLock) keepAwake(true);
 }
 
 function undo() {
   const m = store.match;
   if (!m) return;
-  if (!m.past.length) { banner('Nada que deshacer'); say('Nada que deshacer.'); return; }
+  if (!m.past.length) { banner('Nada que deshacer'); if (!onlyPoints()) say('Nada que deshacer.'); return; }
   m.state = m.past.pop();
   delete m.end;
   save();
   renderBoard();
   banner('Punto anulado');
-  say(afterUndo(m.state, shown(m.names)));
+  say(afterUndo(m.state, shown(m.names), store.voiceMode));
 }
 
 function flash(t) {
@@ -546,7 +547,8 @@ $('#btnClearHistory').addEventListener('click', () => {
 });
 
 // ---------- Utilidades ----------
-function say(text) { if (store.voice) speak(text); }
+function say(text) { if (store.voice && text) speak(text); }
+const onlyPoints = () => store.voiceMode === 'points';
 
 // short: sin segundos a partir de 1 h (las tarjetas de paletas no caben).
 function clock(ms, short = false) {

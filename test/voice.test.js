@@ -5,10 +5,10 @@ import { afterPoint, afterUndo, spanishVoices } from '../js/voice.js';
 
 const N = ['Verde', 'Azul'];
 const g = (t, n = 1) => String(t).repeat(4 * n);
-function play(seq, settings = {}) {
+function play(seq, settings = {}, mode) {
   let s = newMatch(settings, 0), ev = {};
   for (const c of seq) ({ state: s, ev } = point(s, +c));
-  return afterPoint(s, ev, N);
+  return afterPoint(s, ev, N, mode);
 }
 
 test('voz: marcador del juego, el que saca primero', () => {
@@ -35,6 +35,20 @@ test('voz: deshacer dice dónde queda el marcador', () => {
   assert.equal(afterUndo(newMatch(), N), 'Punto anulado. Cero iguales.');
   const s = point(point(newMatch(), 0).state, 0).state;
   assert.equal(afterUndo(s, N), 'Punto anulado. treinta cero.');
+});
+
+test('voz solo puntos: canta el tanteo del juego y nada más', () => {
+  const P = (seq, settings) => play(seq, settings, 'points');
+  assert.equal(P('0'), 'quince cero.');
+  assert.equal(P('000111', { deuce: 'golden' }), 'Iguales.'); // sin "Punto de oro"
+  assert.equal(P('0001110'), 'Ventaja Verde.');
+  assert.equal(P(g(0) + '0'), 'cero quince.'); // juego ganado antes: sin "Cambio de lado"
+  assert.equal(P(g(0, 5) + '000'), 'cero cuarenta.'); // sin "Bola de set"
+  assert.equal(P((g(0) + g(1)).repeat(6) + '001'), '2 a 1, Verde.'); // tie-break
+  for (const seq of [g(0), g(0, 6), g(0, 12), (g(0) + g(1)).repeat(6)]) assert.equal(P(seq), ''); // juego, set, partido
+  assert.equal(afterUndo(newMatch(), N, 'points'), 'Cero iguales.');
+  assert.equal(afterUndo(point(newMatch(), 0).state, N, 'points'), 'quince cero.');
+  assert.equal(afterUndo(point(point(newMatch(), 0).state, 0).state, N, 'points'), 'treinta cero.');
 });
 
 test('voz: español nativo primero, voces multilingües al final', () => {
