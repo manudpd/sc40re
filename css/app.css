@@ -159,7 +159,8 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 /* ---------- Marcador ---------- */
 .board {
   /* Dentro de la zona segura: nada queda bajo la isla, la muesca ni las esquinas redondas. */
-  position: fixed; inset: max(var(--st), var(--m)) max(var(--sr), var(--m)) max(var(--sb), var(--m)) max(var(--sl), var(--m));
+  /* Abajo solo un tercio de la zona segura: la barrita de inicio puede pasar sobre el marco (no hay nada que tocar ahí). */
+  position: fixed; inset: max(var(--st), var(--m)) max(var(--sr), var(--m)) max(var(--sb) / 3, var(--m)) max(var(--sl), var(--m));
   display: grid; grid-template-rows: auto 1fr; gap: calc(8 * var(--u));
   padding: 8px 10px 10px;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -293,7 +294,7 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   color: var(--ink);
   background: radial-gradient(circle, #121212 0 1px, transparent 1.6px) 0 0 / 5px 5px, linear-gradient(180deg, #2e2e2e, #1f1f1f);
   box-shadow: inset 0 0 0 2px #5e5e5e, inset 0 0 0 4px #cfcfcf, inset 0 0 0 5px #8a8a8a, inset 0 0 0 7px #121212;
-  padding: calc(6px + calc(8 * var(--u))) calc(6px + calc(10 * var(--u))) calc(6px + calc(10 * var(--u))); border-radius: calc(16 * var(--u));
+  padding: calc(7px + calc(4 * var(--u))) calc(7px + calc(8 * var(--u))) calc(7px + calc(7 * var(--u))); border-radius: calc(16 * var(--u)); gap: calc(5 * var(--u));
 }
 /* Día: solo cambia el panel; las tarjetas siguen negras (y las de tu equipo, de su color). */
 [data-style=flip][data-theme=light] .board {
@@ -303,7 +304,8 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   box-shadow: inset 0 0 0 2px #8a8a8a, inset 0 0 0 4px #f4f4f4, inset 0 0 0 5px #a5a5a0, inset 0 0 0 7px #8f8f8a;
 }
 
-[data-style=flip] .bar .icon-btn { background: var(--btnbg); color: var(--ink); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 3px var(--ring), inset 0 1px 0 rgba(255,255,255,.15); }
+[data-style=flip] .bar { height: calc(26 * var(--u)); gap: calc(8 * var(--u)); }
+[data-style=flip] .bar .icon-btn { width: calc(28 * var(--u)); height: calc(28 * var(--u)); font-size: calc(15 * var(--u)); background: var(--btnbg); color: var(--ink); box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 0 3px var(--ring), inset 0 1px 0 rgba(255,255,255,.15); }
 [data-style=flip] .bar .icon-btn.off { color: var(--muted2); }
 [data-style=flip] :is(.phase, .badge, .bar .spacer) { display: none; }
 [data-style=flip] .flapmsg { display: flex; align-items: center; gap: calc(3 * var(--u)); margin: 0 auto; min-width: 0; overflow: hidden; }
@@ -322,19 +324,20 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 [data-style=flip] .pts b::before {
   content: ''; position: absolute; left: 0; right: 0; top: calc(50% - var(--split, 1px) / 2); height: var(--split, 1px); background: rgba(0,0,0,.75);
 }
-[data-style=flip] .clock i { font: 800 calc(24 * var(--u))/1 var(--disp); }
-[data-style=flip] .flapmsg b { width: calc(19 * var(--u)); height: calc(30 * var(--u)); font-size: calc(22 * var(--u)); }
-[data-style=flip] .flapmsg i { width: calc(6 * var(--u)); }
-[data-style=flip] :is(.games, .tally) > b { width: calc(30 * var(--u)); height: calc(40 * var(--u)); font-size: calc(34 * var(--u)); }
+[data-style=flip] .clock b { width: calc(15 * var(--u)); height: calc(22 * var(--u)); font-size: calc(18 * var(--u)); border-radius: calc(3 * var(--u)); }
+[data-style=flip] .clock i { font: 800 calc(16 * var(--u))/1 var(--disp); }
+[data-style=flip] .flapmsg b { width: calc(14 * var(--u)); height: calc(21 * var(--u)); font-size: calc(16 * var(--u)); border-radius: calc(3 * var(--u)); }
+[data-style=flip] .flapmsg i { width: calc(4 * var(--u)); }
+[data-style=flip] :is(.games, .tally) > b { width: calc(30 * var(--u)); height: calc(38 * var(--u)); font-size: calc(32 * var(--u)); }
 [data-style=flip] :is(.games, .tally) small { font: 600 calc(15 * var(--u))/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--muted2); }
 
 /* Dos grandes bloques. Cabecera: nombre fuera, sets, y juegos junto al centro (lado derecho en espejo). */
 [data-style=flip] .court { position: relative; }
 [data-style=flip] .court > .side {
   background: none; box-shadow: none; border-radius: 0; padding: 0; overflow: visible;
-  grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: calc(44 * var(--u)) 1fr; gap: calc(8 * var(--u)) calc(12 * var(--u));
+  grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: calc(40 * var(--u)) 1fr; gap: calc(6 * var(--u)) calc(12 * var(--u));
 }
-[data-style=flip] .court > .side .side-head { grid-area: 1 / 1; height: calc(44 * var(--u)); gap: calc(10 * var(--u)); flex-direction: row; }
+[data-style=flip] .court > .side .side-head { grid-area: 1 / 1; height: calc(40 * var(--u)); gap: calc(10 * var(--u)); flex-direction: row; }
 [data-style=flip] .court > .side .games { grid-area: 1 / 2; flex-direction: row-reverse; align-items: center; justify-content: flex-start; gap: calc(8 * var(--u)); }
 [data-style=flip] .court > .side .pts { grid-area: 2 / 1 / 3 / 3; }
 [data-style=flip] .tally { display: flex; flex-direction: row-reverse; align-items: center; gap: calc(8 * var(--u)); margin-left: auto; }
@@ -347,8 +350,8 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 
 [data-style=flip] .pts span {
   display: flex; width: 100%; height: 100%; padding: 6px; /* hueco para el marco */
-  /* Cifras de 0,72em de alto y hasta 0,97em de ancho («AD»): tinta al 80 % del alto o al 86 % del ancho de la tarjeta. */
-  font: 800 min(111cqh - 13px, 88.7cqw - 11px)/.8 var(--disp); letter-spacing: 0; text-shadow: none;
+  /* Cifras de 0,72em de alto y hasta 0,97em de ancho («AD»): tinta al 86 % del alto o al 90 % del ancho de la tarjeta. */
+  font: 800 min(119.4cqh - 14px, 92.8cqw - 11px)/.8 var(--disp); letter-spacing: 0; text-shadow: none;
 }
 [data-style=flip] .pts b {
   --split: max(2px, calc(3 * var(--u)));
@@ -369,22 +372,24 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 }
 
 @media (orientation: landscape) {
-  [data-style=flip] .court { column-gap: calc(44 * var(--u)); }
+  [data-style=flip] .court { column-gap: calc(34 * var(--u)); }
   /* Guion entre los dos bloques, como «40 - 30». */
-  [data-style=flip] .court::after { content: ''; position: absolute; left: 50%; top: calc(calc(26 * var(--u)) + 50%); width: calc(22 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(2 * var(--u)); transform: translate(-50%, -50%); background: var(--ink); }
+  [data-style=flip] .court::after { content: ''; position: absolute; left: 50%; top: calc(calc(23 * var(--u)) + 50%); width: calc(20 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(2 * var(--u)); transform: translate(-50%, -50%); background: var(--ink); }
   [data-style=flip] .court > .side:last-child { grid-template-columns: auto minmax(0, 1fr); }
   [data-style=flip] .court > .side:last-child .side-head { grid-area: 1 / 2; flex-direction: row-reverse; }
   [data-style=flip] .court > .side:last-child .games { grid-area: 1 / 1; }
   [data-style=flip] .court > .side:last-child .tally { margin-left: 0; margin-right: auto; }
+  /* Espejo: «SETS 0 JUEGOS 2 - 1 JUEGOS 0 SETS». */
+  [data-style=flip] .court > .side:last-child :is(.games, .tally) { flex-direction: row; }
 }
 /* Vertical: el rótulo baja a su propia fila para que la barra quepa. */
 @media (orientation: portrait) {
-  [data-style=flip] .bar { flex-wrap: wrap; height: auto; row-gap: calc(10 * var(--u)); }
+  [data-style=flip] .bar { flex-wrap: wrap; height: auto; row-gap: calc(6 * var(--u)); }
   [data-style=flip] .clock { margin-right: auto; }
   [data-style=flip] .flapmsg { order: 1; flex-basis: 100%; justify-content: center; }
 }
 @media (max-width: 700px) {
-  [data-style=flip] .flapmsg b { width: calc(15 * var(--u)); height: calc(26 * var(--u)); font-size: calc(18 * var(--u)); }
+  [data-style=flip] .flapmsg b { width: calc(12 * var(--u)); height: calc(19 * var(--u)); font-size: calc(14 * var(--u)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
