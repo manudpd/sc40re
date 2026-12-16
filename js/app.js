@@ -204,7 +204,7 @@ $('#btnStart').addEventListener('click', () => {
 });
 $('#btnResume').addEventListener('click', () => {
   go('board');
-  if (store.match.state.winner === null && !onlyPoints()) say('Partido reanudado.');
+  if (store.match.state.winner === null) onlyPoints() ? hush() : say('Partido reanudado.');
 });
 $('#btnAbandon').addEventListener('click', () => {
   const m = store.match;
@@ -222,7 +222,7 @@ function startMatch(firstServer) {
   };
   save();
   go('board');
-  if (!onlyPoints()) say(`Empieza el partido. Saca ${shown(store.names)[firstServer]}.`);
+  onlyPoints() ? hush() : say(`Empieza el partido. Saca ${shown(store.names)[firstServer]}.`);
 }
 
 // Pasa el partido terminado al historial.
@@ -273,8 +273,7 @@ function renderBoard() {
     }).join('');
   }
 
-  const n = s.sets.length + 1;
-  $('#phase').textContent = s.winner !== null ? 'Final' : s.tb === 'stb' ? 'Súper tie-break' : s.tb ? `Set ${n} · Tie-break` : `Set ${n}`;
+  $('#phase').textContent = s.winner !== null ? 'Final' : s.tb === 'stb' ? 'Súper tie-break' : s.tb ? 'Tie-break' : '';
   $('#board').classList.toggle('golden', st.golden);
   $('#badge').hidden = !st.golden;
   $('#badge').textContent = s.settings.deuce === 'star' ? 'Star Point' : 'Punto de oro';
@@ -561,6 +560,8 @@ $('#btnClearHistory').addEventListener('click', () => {
 
 // ---------- Utilidades ----------
 function say(text) { if (store.voice && text) speak(text); }
+// Solo puntos: frase muda en el toque, porque iOS solo activa la voz dentro de un gesto.
+function hush() { if (store.voice) speak(' ', 0); }
 const onlyPoints = () => store.voiceMode === 'points';
 
 // short: sin segundos a partir de 1 h (las tarjetas de paletas no caben).

@@ -11,6 +11,7 @@ Gratis. Se instala desde Safari y después funciona sin conexión. No necesita A
 
 ## Funciones
 
+- Portada con tres botones: **Empezar partido**, **Ajustes** e **Historial**. **Empezar partido** abre **Nuevo partido**: elige el formato y toca **Empezar**.
 - Punto de oro, Star Point (FIP 2026: decide el 3.er iguales) o ventaja.
 - 1, 3 o 5 sets. Tie-break a 7 en el 6-6. Set decisivo normal o súper tie-break a 10.
 - Saque, cambios de lado, bola de set y bola de partido automáticos.
@@ -23,7 +24,7 @@ Gratis. Se instala desde Safari y después funciona sin conexión. No necesita A
 - El partido se guarda tras cada punto: si cierras la app, sigue donde estaba.
 - Historial de partidos terminados.
 - Si dejas vacío el nombre de un equipo, se llama como su color (por ejemplo, «Rojo»). En Paletas, el rival se llama «Negro».
-- Dos estilos de marcador, en **Ajustes** (botón de la pantalla de inicio):
+- Dos estilos de marcador, en **Ajustes** (botón de la portada):
   - **Paletas** (por defecto): tarjetas que pasan sobre un panel perforado, una tarjeta grande por marcador (0, 15, 30, 40, AD). Tu equipo en rojo (puedes elegir otro color); el rival, en tarjetas negras. Panel oscuro, claro o automático (sigue el modo del iPhone).
   - **Clásico**: un bloque de color por equipo. Puedes elegir el color de los dos equipos.
 

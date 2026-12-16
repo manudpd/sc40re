@@ -82,12 +82,13 @@ const pickVoice = () => {
 // Voz elegida en Ajustes (voiceURI); vacío = la mejor.
 export function setVoice(uri) { chosen = uri; voice = null; }
 
-export function speak(text) {
+export function speak(text, volume = 1) {
   if (!('speechSynthesis' in globalThis)) return;
   if (!voice) pickVoice();
   // La última frase manda. cancel() solo si hace falta: en iOS puede cortar el speak() siguiente.
   if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
+  u.volume = volume;
   u.lang = voice ? lang(voice) : 'es-ES'; // iOS ignora lang sin voz: por eso se busca una voz real
   if (voice) u.voice = voice;
   u.rate = 1.02;

@@ -292,6 +292,7 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
 .bar .icon-btn { width: calc(40 * var(--u)); height: calc(40 * var(--u)); font-size: calc(20 * var(--u)); background: var(--panel); }
 .bar .icon-btn.off { color: var(--muted); }
 .clock { font: 600 22px/1 var(--disp); font-variant-numeric: tabular-nums; letter-spacing: .04em; min-width: 3.2em; }
+.phase:empty { display: none; }
 .phase { font: 600 17px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 7px 12px; border: 1px solid var(--line); border-radius: 99px; }
 .badge { font: 800 20px/1 var(--disp); letter-spacing: .1em; text-transform: uppercase; color: #1a1200; background: var(--gold); padding: 8px 14px; border-radius: 99px; }
 .spacer { flex: 1; }
@@ -511,6 +512,7 @@ sup { font-size: .5em; margin-left: 1px; vertical-align: top; position: relative
   [data-style=flip] .bar { flex-wrap: wrap; height: auto; row-gap: calc(6 * var(--u)); }
   [data-style=flip] .clock { margin-right: auto; }
   [data-style=flip] .flapmsg { order: 1; flex-basis: 100%; justify-content: center; }
+  [data-style=flip] .flapmsg:empty { display: none; }
 }
 @media (max-width: 700px) {
   [data-style=flip] .flapmsg b { width: calc(12 * var(--u)); height: calc(19 * var(--u)); font-size: calc(14 * var(--u)); }
